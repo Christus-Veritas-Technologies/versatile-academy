@@ -1,0 +1,58 @@
+# One compose file for the whole stack: Postgres + Hono API (Bun) + Next.js web.
+# Locally:   cp .env.example .env && docker compose up --build
+# Coolify:   "Docker Compose" build pack; set the domains per service (web -> :3000, server -> :3001).
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-versatile}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-versatile}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-versatile}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-versatile}?schema=public
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      ROOT_EMAIL: ${ROOT_EMAIL:-admin@versatileacademy.co.zw}
+      ROOT_PASSWORD: ${ROOT_PASSWORD:?Set ROOT_PASSWORD}
+      ROOT_NAME: ${ROOT_NAME:-Mrs. Rumbidzai Chiweshe}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Nyasha2026}
+    expose:
+      - "3001"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    restart: unless-stopped
+    depends_on:
+      server:
+        condition: service_healthy
+    expose:
+      - "3000"
+
+volumes:
+  pgdata:

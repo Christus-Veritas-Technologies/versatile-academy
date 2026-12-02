@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  runtime  = "bun"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ROOT
+  HEAD
+  TEACHER
+  PARENT
+  STUDENT
+}
+
+enum Level {
+  O_LEVEL
+  A_LEVEL
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String?   @unique
+  phone        String?
+  fullName     String
+  title        String?
+  role         Role
+  passwordHash String
+  studentId    String?   @unique
+  student      Student?  @relation("StudentAccount", fields: [studentId], references: [id], onDelete: SetNull)
+  children     Student[] @relation("Guardians")
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Student {
+  id           String       @id @default(cuid())
+  admissionNo  String       @unique
+  firstName    String
+  lastName     String
+  form         Int // 1-4 = Forms 1-4, 5 = Lower Sixth, 6 = Upper Sixth
+  className    String // e.g. "3B"
+  classTeacher String
+  enrolledYear Int
+  photoUrl     String?
+  account      User?        @relation("StudentAccount")
+  guardians    User[]       @relation("Guardians")
+  results      Result[]
+  reports      TermReport[]
+  createdAt    DateTime     @default(now())
+
+  @@index([form])
+  @@index([className])
+}
+
+model Subject {
+  id      String   @id @default(cuid())
+  name    String
+  level   Level
+  order   Int      @default(0)
+  results Result[]
+
+  @@unique([name, level])
+}
+
+model Term {
+  id          String       @id @default(cuid())
+  year        Int
+  number      Int
+  startsOn    DateTime
+  endsOn      DateTime
+  schoolDays  Int
+  publishedAt DateTime?
+  results     Result[]
+  reports     TermReport[]
+
+  @@unique([year, number])
+}
+
+model Result {
+  id        String  @id @default(cuid())
+  studentId String
+  subjectId String
+  termId    String
+  ca        Int // out of 30
+  exam      Int // out of 70
+  remark    String
+  initials  String
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  term      Term    @relation(fields: [termId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, subjectId, termId])
+  @@index([termId])
+}
+
+model TermReport {
+  id                  String   @id @default(cuid())
+  studentId           String
+  termId              String
+  daysPresent         Int
+  classTeacherComment String
+  headComment         String
+  issuedOn            DateTime
+  student             Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  term                Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, termId])
+}
+
+model ContactMessage {
+  id               String   @id @default(cuid())
+  firstName        String
+  lastName         String
+  email            String
+  phone            String?
+  topic            String
+  message          String
+  wantsProspectus  Boolean  @default(false)
+  createdAt        DateTime @default(now())
+}

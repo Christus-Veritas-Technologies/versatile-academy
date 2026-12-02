@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/.env
+**/.env.local
+**/*.log
+.git
+apps/server/src/generated

@@ -1,0 +1,9 @@
+# Local override that publishes ports on the host:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+services:
+  server:
+    ports:
+      - "${API_PORT:-3001}:3001"
+  web:
+    ports:
+      - "${WEB_PORT:-3000}:3000"

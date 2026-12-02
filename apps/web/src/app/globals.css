@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand */
+  --color-navy: #17204a;
+  --color-navy-deep: #0f1533;
+  --color-navy-soft: #1f2a5c;
+  --color-navy-line: #2c3770;
+  --color-sand: #d8b98e;
+  --color-sand-soft: #f1e4cf;
+  --color-sand-wash: #efe3cf;
+  --color-clay: #9e4b36;
+  --color-clay-soft: #f6dfd6;
+  --color-cream: #f7f4ee;
+  --color-paper: #ffffff;
+  --color-ink: #17204a;
+  --color-ink-soft: #4a5070;
+  --color-muted-ink: #5b6077;
+  --color-subtle: #6b6f84;
+  --color-line: #ece6da;
+  --color-line-strong: #e5ded1;
+  --color-mint: #e3f1e6;
+  --color-mint-ink: #2f6b45;
+
+  /* shadcn semantic tokens mapped onto the brand */
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-ink);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-navy);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-sand-soft);
+  --color-secondary-foreground: var(--color-navy);
+  --color-muted: #f1ece2;
+  --color-muted-foreground: var(--color-muted-ink);
+  --color-accent: var(--color-sand-soft);
+  --color-accent-foreground: var(--color-navy);
+  --color-destructive: var(--color-clay);
+  --color-border: var(--color-line-strong);
+  --color-input: var(--color-line-strong);
+  --color-ring: var(--color-navy);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2rem;
+
+  --shadow-float: 0 28px 56px -18px rgb(23 32 74 / 0.3);
+  --shadow-soft: 0 16px 40px -20px rgb(23 32 74 / 0.18);
+  --shadow-lift: 0 40px 100px -40px rgb(23 32 74 / 0.35);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-sand);
+    color: var(--color-navy);
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* The striped "photo pending" placeholder from the design, used behind images while they load. */
+@utility stripes {
+  background: repeating-linear-gradient(135deg, #eae3d5 0 14px, #e3dbcb 14px 28px);
+}
+@utility stripes-dark {
+  background: repeating-linear-gradient(135deg, #1f2a5c 0 14px, #1b2552 14px 28px);
+}
+
+/* Italic serif accent used inside display headlines */
+@utility accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+}
+
+@utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
