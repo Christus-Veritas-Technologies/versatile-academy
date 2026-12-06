@@ -36,8 +36,8 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 
 | Who | Login | Password |
 | --- | --- | --- |
-| Root / School Head | `ROOT_EMAIL` (default `admin@firstclassacademy.co.zw`) | `ROOT_PASSWORD` |
-| Demo parent (Nyasha & Kuda Mlambo) | `tendai.mlambo@example.com` | `DEMO_PASSWORD` (default `Nyasha2026`) |
+| Root / Director | `ROOT_EMAIL` (default `admin@firstclassacademy.co.zw`) | `ROOT_PASSWORD` (default `FirstClass2026`) |
+| Demo parent (Nyasha & Kuda Mlambo) | `parent@firstclassacademy.co.zw` | `DEMO_PASSWORD` (default `FirstClass2026`) |
 | Demo student | `FCA/2024/0147` | `DEMO_PASSWORD` |
 
 The seed also creates 602 students across Forms 1 to Upper Sixth with three terms of 2026 results. It only

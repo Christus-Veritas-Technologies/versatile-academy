@@ -202,10 +202,7 @@ function DemoHint({ onPick }: { onPick: (id: string, pw: string) => void }) {
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
             <div className="grid gap-2 pt-4">
-              {[
-                { who: "Parent · Tendai Mlambo", id: "tendai.mlambo@example.com", pw: "Nyasha2026" },
-                { who: "Student · Nyasha Mlambo", id: SITE.sampleAdmissionNo, pw: "Nyasha2026" },
-              ].map((d) => (
+              {SITE.demoLogins.map((d) => (
                 <button
                   key={d.id}
                   type="button"

@@ -27,6 +27,11 @@ export const SITE = {
   admissionPrefix: "FCA",
   sampleAdmissionNo: "FCA/2024/0147",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Shared demo logins shown on the portal login page (the admin login is never shown). */
+  demoLogins: [
+    { who: "Parent · Tendai Mlambo", id: "parent@firstclassacademy.co.zw", pw: "FirstClass2026" },
+    { who: "Student · Nyasha Mlambo", id: "FCA/2024/0147", pw: "FirstClass2026" },
+  ],
 };
 
 export const ADMISSION_RE = new RegExp(`^${SITE.admissionPrefix}\\/\\d{4}\\/\\d{4}$`, "i");

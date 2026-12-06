@@ -10,7 +10,11 @@ const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: proc
 const ROOT_EMAIL = (process.env.ROOT_EMAIL ?? "admin@firstclassacademy.co.zw").toLowerCase();
 const ROOT_PASSWORD = process.env.ROOT_PASSWORD ?? "FirstClass2026";
 const ROOT_NAME = process.env.ROOT_NAME ?? "Mr. Stephen Mutsongodza";
-const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "Nyasha2026";
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "FirstClass2026";
+const DEMO_PARENT_EMAIL = (process.env.DEMO_PARENT_EMAIL ?? "parent@firstclassacademy.co.zw").toLowerCase();
+/** Demo logins from earlier versions of the demo, migrated to the First Class Academy ones on start-up. */
+const LEGACY_PARENT_EMAILS = ["tendai.mlambo@example.com"];
+const LEGACY_DEMO_PASSWORDS = ["Nyasha2026"];
 
 const hash = (pw: string) => Bun.password.hash(pw, { algorithm: "argon2id" });
 
@@ -323,19 +327,44 @@ async function seedDemo() {
   const demoHash = await hash(DEMO_PASSWORD);
   await prisma.user.create({
     data: {
-      email: "tendai.mlambo@example.com", phone: "+263771234567", fullName: "Tendai Mlambo", title: "Parent", role: "PARENT",
+      email: DEMO_PARENT_EMAIL, phone: "+263771234567", fullName: "Tendai Mlambo", title: "Parent", role: "PARENT",
       passwordHash: demoHash, children: { connect: [{ id: nyasha }, { id: kuda }] },
     },
   });
   await prisma.user.create({
     data: { fullName: "Nyasha Mlambo", title: "Student", role: "STUDENT", passwordHash: demoHash, studentId: nyasha },
   });
-  console.log("✓ Demo parent tendai.mlambo@example.com and student FCA/2024/0147");
+  console.log(`✓ Demo parent ${DEMO_PARENT_EMAIL} and student FCA/2024/0147`);
+}
+
+/** Brings demo accounts created by older seeds in line with the current First Class Academy logins. */
+async function syncDemoAccounts() {
+  const parent = await prisma.user.findFirst({ where: { role: "PARENT", email: { in: LEGACY_PARENT_EMAILS } } });
+  if (parent) {
+    const taken = await prisma.user.findUnique({ where: { email: DEMO_PARENT_EMAIL } });
+    if (!taken) {
+      await prisma.user.update({ where: { id: parent.id }, data: { email: DEMO_PARENT_EMAIL, passwordHash: await hash(DEMO_PASSWORD) } });
+      console.log(`↺ Demo parent login moved to ${DEMO_PARENT_EMAIL}`);
+    }
+  }
+  const demoUsers = await prisma.user.findMany({
+    where: { OR: [{ email: DEMO_PARENT_EMAIL }, { role: "STUDENT", student: { admissionNo: "FCA/2024/0147" } }] },
+  });
+  for (const u of demoUsers) {
+    for (const old of LEGACY_DEMO_PASSWORDS) {
+      if (old !== DEMO_PASSWORD && (await Bun.password.verify(old, u.passwordHash))) {
+        await prisma.user.update({ where: { id: u.id }, data: { passwordHash: await hash(DEMO_PASSWORD) } });
+        console.log(`↺ Demo password updated for ${u.email ?? u.fullName}`);
+        break;
+      }
+    }
+  }
 }
 
 try {
   await seedRoot();
   await seedDemo();
+  await syncDemoAccounts();
 } catch (e) {
   console.error(e);
   process.exitCode = 1;

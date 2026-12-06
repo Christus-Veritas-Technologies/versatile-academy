@@ -36,7 +36,8 @@ services:
       ROOT_EMAIL: ${ROOT_EMAIL:-admin@firstclassacademy.co.zw}
       ROOT_PASSWORD: ${ROOT_PASSWORD:?Set ROOT_PASSWORD}
       ROOT_NAME: ${ROOT_NAME:-Mr. Stephen Mutsongodza}
-      DEMO_PASSWORD: ${DEMO_PASSWORD:-Nyasha2026}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-FirstClass2026}
+      DEMO_PARENT_EMAIL: ${DEMO_PARENT_EMAIL:-parent@firstclassacademy.co.zw}
     expose:
       - "3001"
 
