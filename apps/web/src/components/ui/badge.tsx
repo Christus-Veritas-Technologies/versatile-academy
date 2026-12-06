@@ -10,7 +10,7 @@ const badgeVariants = cva(
       variant: {
         default: "bg-navy text-white",
         sand: "bg-sand-soft text-navy",
-        sandStrong: "bg-sand text-navy",
+        sandStrong: "bg-sand text-white",
         clay: "bg-clay-soft text-clay",
         mint: "bg-mint text-mint-ink",
         outline: "border border-line-strong bg-white text-navy",

@@ -24,7 +24,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           <header className="no-print sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-xl">
             <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:h-20 sm:px-8 lg:px-10">
               <Logo sub="Results portal" size={44} href="/portal/results" />
-              <nav className="hidden items-center gap-1 rounded-full bg-[#f1ece2] p-1 md:flex">
+              <nav className="hidden items-center gap-1 rounded-full bg-[#eaeff8] p-1 md:flex">
                 {TABS.map((t) => {
                   const active = pathname.startsWith(t.href);
                   return (
@@ -47,7 +47,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={t.href}
                     href={t.href}
-                    className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition", active ? "bg-navy text-white" : "bg-[#f1ece2] text-ink-soft")}
+                    className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition", active ? "bg-navy text-white" : "bg-[#eaeff8] text-ink-soft")}
                   >
                     {t.label}
                   </Link>

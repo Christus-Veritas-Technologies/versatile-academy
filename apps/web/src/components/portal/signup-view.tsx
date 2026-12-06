@@ -18,7 +18,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { ApiError, api, type SessionUser } from "@/lib/api";
-import { soon } from "@/lib/site";
+import { ADMISSION_RE, SITE, soon } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { AuthShell } from "./auth-shell";
 import { PasswordInput } from "./password-input";
@@ -36,7 +36,7 @@ const schema = z
     admissionNo: z
       .string()
       .trim()
-      .regex(/^VA\/\d{4}\/\d{4}$/i, "Use the format VA/2024/0147"),
+      .regex(ADMISSION_RE, `Use the format ${SITE.sampleAdmissionNo}`),
     email: z.string().trim().email("Enter a valid email address"),
     phone: z
       .string()
@@ -105,7 +105,7 @@ export function SignupView() {
           <h2 className="mt-5 font-display text-[44px] font-bold leading-[1.02] tracking-[-0.04em]">
             Every result, every term, <span className="accent-serif text-sand">in one place.</span>
           </h2>
-          <p className="mt-4 max-w-sm leading-relaxed text-[#c9cde0]">See marks, teacher comments and report cards the moment they&apos;re released.</p>
+          <p className="mt-4 max-w-sm leading-relaxed text-[#c5d0ea]">See marks, teacher comments and report cards the moment they&apos;re released.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {["Termly report cards", "Secure parent access"].map((t) => (
               <span key={t} className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold">
@@ -118,11 +118,11 @@ export function SignupView() {
 
       <div className="px-4 py-10 sm:px-10 lg:px-14 lg:py-14">
         <h1 className="font-display text-[38px] font-bold leading-none tracking-[-0.04em] sm:text-[48px]">Create your account</h1>
-        <p className="mt-3 text-[15px] text-muted-ink">For parents, guardians and students of Versatile Academy.</p>
+        <p className="mt-3 text-[15px] text-muted-ink">For parents, guardians and students of {SITE.name}.</p>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="mt-7 grid gap-5">
-            <div role="tablist" aria-label="Account type" className="relative grid grid-cols-2 rounded-full bg-[#f1ece2] p-1">
+            <div role="tablist" aria-label="Account type" className="relative grid grid-cols-2 rounded-full bg-[#eaeff8] p-1">
               {(["parent", "student"] as const).map((t) => (
                 <button
                   key={t}
@@ -178,7 +178,7 @@ export function SignupView() {
                   <FormItem>
                     <FormLabel>{accountType === "parent" ? "Child's admission number" : "Your admission number"}</FormLabel>
                     <FormControl>
-                      <Input placeholder="VA/2024/0147" autoCapitalize="characters" {...field} onChange={(e) => field.onChange(e.target.value.toUpperCase())} />
+                      <Input placeholder={SITE.sampleAdmissionNo} autoCapitalize="characters" {...field} onChange={(e) => field.onChange(e.target.value.toUpperCase())} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -225,9 +225,9 @@ export function SignupView() {
                       {[0, 1, 2, 3].map((i) => (
                         <motion.span
                           key={i}
-                          className="h-1 flex-1 rounded-full bg-[#ece5d8]"
+                          className="h-1 flex-1 rounded-full bg-[#e2e8f3]"
                           animate={{
-                            backgroundColor: i < score ? (score <= 1 ? "#9E4B36" : score === 2 ? "#D8B98E" : "#2f6b45") : "#ece5d8",
+                            backgroundColor: i < score ? (score <= 1 ? "#C1121F" : score === 2 ? "#E9A23B" : "#2f6b45") : "#e2e8f3",
                           }}
                         />
                       ))}

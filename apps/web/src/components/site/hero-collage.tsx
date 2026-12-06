@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import * as React from "react";
 import { EASE } from "@/components/motion";
+import { SITE } from "@/lib/site";
 import { Photo } from "./photo";
 
 export function HeroCollage() {
@@ -21,7 +22,7 @@ export function HeroCollage() {
   return (
     <div ref={ref} className="relative grid h-[460px] grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] grid-rows-2 gap-3 sm:h-[600px] sm:gap-4 lg:h-[640px] lg:grid-cols-[330px_minmax(0,1fr)]">
       <motion.div {...tile(0.2)} style={{ y: yTall }} className="row-span-2">
-        <Photo src="/images/hero-class.jpg" alt="Students in class at Versatile Academy" priority className="size-full" sizes="(max-width: 1024px) 55vw, 330px" />
+        <Photo src="/images/hero-class.jpg" alt={`Students in class at ${SITE.name}`} priority className="size-full" sizes="(max-width: 1024px) 55vw, 330px" />
       </motion.div>
       <motion.div {...tile(0.35)} style={{ y: yShort }}>
         <Photo src="/images/hero-lab.jpg" alt="The science laboratory" priority className="size-full" sizes="(max-width: 1024px) 45vw, 260px" />
@@ -29,13 +30,13 @@ export function HeroCollage() {
       <motion.div
         {...tile(0.5)}
         style={{ y: yShort }}
-        className="group flex flex-col justify-between overflow-hidden rounded-[32px] bg-sand p-5 sm:p-[30px]"
+        className="group flex flex-col justify-between overflow-hidden rounded-[32px] bg-sand p-5 text-white sm:p-[30px]"
       >
         <span className="text-[11px] font-bold tracking-[0.14em] uppercase sm:text-xs">Our motto</span>
         <div className="font-display text-[30px] font-bold leading-[0.98] tracking-[-0.035em] sm:text-[44px]">
-          VA for
+          {SITE.mottoLines[0]}
           <br />
-          <span className="font-serif text-[1.12em] font-normal italic transition-colors duration-500 group-hover:text-clay">Varsity.</span>
+          <span className="font-serif text-[1.12em] font-normal italic transition-colors duration-500 group-hover:text-navy-deep">{SITE.mottoLines[1]}</span>
         </div>
       </motion.div>
 

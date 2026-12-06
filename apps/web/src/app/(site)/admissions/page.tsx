@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Admissions 2027",
-  description: "Joining Versatile Academy in four steps. Form 1 and Lower Sixth applications for 2027 are open.",
+  description: "Joining First Class Academy in four steps. Form 1 and Lower Sixth applications for 2027 are open.",
 };
 
 const dates = [
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "Do you offer school transport?",
-    a: "We run morning and afternoon buses on routes across Mutare, including Dangamvura, Sakubva, Chikanga and the city centre. Ask the office for the current routes and termly fee.",
+    a: "We run morning and afternoon buses on routes across the city and the surrounding suburbs. Ask the office for the current routes and termly fee.",
   },
   {
     q: "How do parents follow their child's progress?",
@@ -62,7 +62,7 @@ export default function AdmissionsPage() {
     <>
       <Container className="grid items-start gap-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16">
         <div className="lg:pt-6">
-          <SectionHeading as="h1" eyebrow="Admissions 2027" title={["Joining VA in ", { em: "four steps." }]} />
+          <SectionHeading as="h1" eyebrow="Admissions 2027" title={["Joining FCA in ", { em: "four steps." }]} />
           <Reveal delay={0.4}>
             <p className="mt-7 max-w-[520px] text-lg leading-relaxed text-muted-ink">
               We take new students into Form 1 and Lower Sixth each year, and into other forms when a place opens up. Most families hear back within three weeks.
@@ -131,7 +131,7 @@ export default function AdmissionsPage() {
                   <span className={cn("pt-2 text-[13px]", s.dark ? "text-white/70" : "text-subtle")}>{s.tag}</span>
                 </div>
                 <h3 className="mt-12 font-display text-2xl font-bold tracking-tight">{s.title}</h3>
-                <p className={cn("mt-3 text-[15px] leading-relaxed", s.dark ? "text-[#c9cde0]" : "text-muted-ink")}>{s.body}</p>
+                <p className={cn("mt-3 text-[15px] leading-relaxed", s.dark ? "text-[#c5d0ea]" : "text-muted-ink")}>{s.body}</p>
               </HoverLift>
             </StaggerItem>
           ))}
@@ -164,13 +164,13 @@ export default function AdmissionsPage() {
               ))}
             </Reveal>
           </div>
-          <Reveal delay={0.15} className="self-end rounded-[28px] bg-sand p-7 sm:p-9 lg:mt-24">
+          <Reveal delay={0.15} className="self-end rounded-[28px] bg-sand p-7 text-white sm:p-9 lg:mt-24">
             <h3 className="font-display text-[28px] font-bold tracking-tight">What to bring</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">Upload copies with your application, then bring the originals on test day.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/85">Upload copies with your application, then bring the originals on test day.</p>
             <Stagger className="mt-6 space-y-3.5" stagger={0.07}>
               {bring.map((b) => (
                 <StaggerItem key={b} className="flex items-center gap-3 font-semibold">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-navy text-white">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-clay">
                     <Check className="size-3.5" strokeWidth={3} />
                   </span>
                   {b}
@@ -190,7 +190,7 @@ export default function AdmissionsPage() {
             <h2 className="mt-4 font-display text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[40px]">
               Merit scholarships cover up to <CountUp value={50} suffix="%" className="text-sand" /> of tuition.
             </h2>
-            <p className="mt-4 leading-relaxed text-[#c9cde0]">
+            <p className="mt-4 leading-relaxed text-[#c5d0ea]">
               Fees are charged per term in US dollars. Scholarships are based on the entrance test, so there&apos;s nothing extra to apply for.
             </p>
           </div>
@@ -214,9 +214,11 @@ export default function AdmissionsPage() {
               <p className="mt-6 max-w-[360px] leading-relaxed text-muted-ink">
                 Can&apos;t find what you need? Call the admissions office any weekday between 8 am and 4 pm.
               </p>
-              <a href={SITE.phoneHref} className="mt-4 inline-block font-display text-xl font-bold text-clay hover:underline">
-                {SITE.phone}
-              </a>
+              {SITE.phone && (
+                <a href={SITE.phoneHref} className="mt-4 inline-block font-display text-xl font-bold text-clay hover:underline">
+                  {SITE.phone}
+                </a>
+              )}
             </Reveal>
           </div>
           <Reveal delay={0.1}>

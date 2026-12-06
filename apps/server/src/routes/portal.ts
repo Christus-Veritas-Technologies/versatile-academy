@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
+import { BRAND } from "../brand";
 import { prisma } from "../db";
 import { type AppEnv, requireAuth, STAFF_ROLES } from "../lib/auth";
 import { formLabel, GRADE_KEY, gradeFor, PASS_MARK, round1 } from "../lib/grades";
@@ -25,7 +26,7 @@ export const portal = new Hono<AppEnv>()
     const user = c.get("user");
     const ids = await accessibleStudentIds(user);
     const students = await prisma.student.findMany({
-      where: ids === null ? { admissionNo: "VA/2024/0147" } : { id: { in: ids } },
+      where: ids === null ? { admissionNo: BRAND.sampleAdmissionNo } : { id: { in: ids } },
       orderBy: { form: "desc" },
       select: { id: true, firstName: true, lastName: true, form: true, className: true, admissionNo: true, photoUrl: true },
     });
@@ -149,13 +150,13 @@ export const portal = new Hono<AppEnv>()
         comments: report
           ? {
               classTeacher: { text: report.classTeacherComment, by: student.classTeacher },
-              head: { text: report.headComment, by: "Mrs. Rumbidzai Chiweshe" },
+              head: { text: report.headComment, by: BRAND.headName },
               issuedOn: report.issuedOn,
             }
           : null,
         gradingKey: GRADE_KEY,
         nextTerm: { label: "Term 1", startsOn: "2027-01-13", note: "Term 1 fees are due by opening day." },
-        reportNo: `VA-${String(term.year).slice(2)}-T${term.number}-${student.admissionNo.split("/")[2]}`,
+        reportNo: `${BRAND.admissionPrefix}-${String(term.year).slice(2)}-T${term.number}-${student.admissionNo.split("/")[2]}`,
       });
     },
   );

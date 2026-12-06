@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="First Class Academy">
+  <!-- Temporary First Class Academy monogram until the school's own logo is supplied. -->
+  <circle cx="100" cy="100" r="98" fill="#0D2B6B"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#E63946" stroke-width="3"/>
+  <circle cx="100" cy="100" r="79" fill="none" stroke="#E63946" stroke-width="1" stroke-dasharray="2 5"/>
+  <path d="M100 30 l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4-8.4-4.4-8.4 4.4 1.6-9.4-6.9-6.7 9.5-1.4z" fill="#E63946"/>
+  <text x="100" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="72" fill="#FFFFFF" letter-spacing="-2">FC</text>
+  <text x="100" y="156" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF" letter-spacing="5">ACADEMY</text>
+</svg>

@@ -34,8 +34,8 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
         return (
           <Link key={n.href} href={n.href} onClick={onNavigate} className="relative flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium">
             {active && <motion.span layoutId="staff-nav" className="absolute inset-0 rounded-2xl bg-sand" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-            <Icon className={cn("relative size-[18px] transition-colors", active ? "text-navy" : "text-white/50")} />
-            <span className={cn("relative transition-colors", active ? "font-bold text-navy" : "text-white/80 hover:text-white")}>{n.label}</span>
+            <Icon className={cn("relative size-[18px] transition-colors", active ? "text-white" : "text-white/50")} />
+            <span className={cn("relative transition-colors", active ? "font-bold text-white" : "text-white/80 hover:text-white")}>{n.label}</span>
             {n.badge && <span className="relative ml-auto rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{n.badge}</span>}
           </Link>
         );
@@ -47,7 +47,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 function UserCard({ user }: { user: SessionUser }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl bg-navy-soft p-3.5">
-      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sand font-display text-sm font-bold text-navy">{initials(user.fullName)}</span>
+      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sand font-display text-sm font-bold text-white">{initials(user.fullName)}</span>
       <div className="min-w-0">
         <div className="truncate text-sm font-bold text-white">{user.fullName.replace(/(\w)\w+ (\w+)$/, "$1. $2")}</div>
         <div className="text-xs text-white/60">{user.title ?? "Staff"}</div>

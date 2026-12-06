@@ -21,7 +21,7 @@ const programmes = [
     tag: "Form 3 – 4",
     ages: "Ages 14-16",
     title: "O Level",
-    body: "Sciences, Commercials or Arts, with ZIMSSEC past-paper practice built into every single term.",
+    body: "Sciences, Commercials or Arts, with ZIMSEC past-paper practice built into every single term.",
     img: "/images/prog-olevel.jpg",
     href: "/academics#olevel",
   },
@@ -38,34 +38,36 @@ const programmes = [
 
 const reasons = [
   { n: "01", title: "Small classes", body: "Never more than 25 in a class, so nobody gets lost at the back of the room." },
-  { n: "02", title: "Specialist teachers", body: "Qualified teachers who know the ZIMSSEC syllabus inside out." },
+  { n: "02", title: "Specialist teachers", body: "Qualified teachers who know the ZIMSEC syllabus inside out." },
   { n: "03", title: "Progress you can see", body: "Marks and teacher comments go up on the results portal at the end of every term." },
   { n: "04", title: "University guidance", body: "Help choosing A Level subjects, university courses and scholarships, from Form 3." },
 ];
 
+// Results as reported by The Herald for the November 2024 ZIMSEC session, plus school programmes.
 const achievers = [
-  { name: "Rufaro Chikwanha", score: 14, unit: "points", level: "A Level", detail: "Accounting, Business Studies, Economics", img: "/images/ach-rufaro.jpg" },
-  { name: "Kudzai Ncube", score: 14, unit: "points", level: "A Level", detail: "Biology, Chemistry, Geography", img: "/images/ach-kudzai.jpg" },
-  { name: "Chiedza Dube", score: 9, unit: "A's", level: "O Level", detail: "Nine subjects, every one an A", img: "/images/ach-chiedza.jpg" },
-  { name: "Tinotenda Mhlanga", score: 8, unit: "A's", level: "O Level", detail: "Eight A's and two B's from ten subjects", img: "/images/ach-tinotenda.jpg" },
+  { name: "15+ points club", score: 59, unit: "students", level: "A Level", detail: "Candidates who scored 15 points or more in November 2024", img: "/images/prog-alevel.jpg" },
+  { name: "Honouring high fliers", score: 0, unit: "Annual", level: "Ceremony", detail: "Every year we celebrate the learners who top their exams", img: "/images/hero-lab.jpg", text: true },
+  { name: "Medical school scholarships", score: 0, unit: "UZ", level: "Scholarship", detail: "Top students sponsored to study medicine at the University of Zimbabwe", img: "/images/acad-alevel.jpg", text: true },
+  { name: "University tours", score: 0, unit: "MSUAS", level: "Excursion", detail: "Educational visits, like our 2025 tour of Manicaland State University", img: "/images/prog-olevel.jpg", text: true },
 ];
 
+// TODO(brand): replace with real quotes from First Class Academy families.
 const testimonials = [
   {
-    quote: "Our son was so shy when he started Form 1. Six years later he chaired the debate club and finished his A Levels with 13 points. We hardly recognise him.",
-    name: "Mrs. Chipo Moyo",
-    role: "Parent, Upper Sixth 2025",
+    quote: "Our son was so shy when he started Form 1. Six years later he was a prefect and finished his A Levels with 13 points. We hardly recognise him.",
+    name: "Mrs. C. Moyo",
+    role: "Parent, Upper Sixth",
   },
   {
     quote: "The teachers really know the children. When my daughter was battling with Physics, her teacher phoned me that same week and set up extra lessons.",
-    name: "Mr. Farai Mutasa",
+    name: "Mr. F. Mutasa",
     role: "Parent, Form 3",
     featured: true,
   },
   {
     quote: "Past papers every week for two years. By the time I sat my A Levels, nothing in that exam room surprised me.",
-    name: "Tatenda Moyo",
-    role: "Class of 2025, 15 points",
+    name: "Tatenda M.",
+    role: "Former student, 15 points",
   },
 ];
 
@@ -79,19 +81,19 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#e9e2d5] bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-semibold sm:text-sm"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#dfe5f0] bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-semibold sm:text-sm"
           >
             <span className="rounded-full bg-navy px-3 py-1 text-xs tracking-[0.06em] text-white">Form 1 – Upper 6</span>
-            ZIMSSEC O &amp; A Level
+            ZIMSEC &amp; Cambridge
           </MotionDiv>
           <WordReveal
-            parts={["The key to ", { text: "varsity", className: "accent-serif text-clay !text-[1.12em]" }, " starts here."]}
+            parts={["A ", { text: "first class", className: "accent-serif text-clay !text-[1.12em]" }, " education starts here."]}
             delay={0.25}
             className="mt-7 font-display text-[52px] font-bold leading-[0.95] tracking-[-0.045em] text-navy sm:text-[76px] xl:text-[92px]"
           />
           <Reveal delay={0.6} y={16}>
             <p className="mt-7 max-w-[540px] text-lg leading-relaxed text-muted-ink sm:text-xl">
-              We&apos;re a secondary school where teachers know every student by name. From Form 1 to Upper Sixth, we help young people work hard, do well in their ZIMSSEC
+              We&apos;re a secondary school where teachers know every student by name. From Form 1 to Upper Sixth, we help young people work hard, do well in their ZIMSEC
               exams and head off to university ready.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -124,10 +126,10 @@ export default function HomePage() {
       <Container className="mt-16 sm:mt-[72px]">
         <Stagger className="grid grid-cols-2 overflow-hidden rounded-[28px] border border-line bg-white lg:grid-cols-4">
           {[
-            { v: 2009, label: "Year founded", plain: true },
-            { v: 18, label: "Teacher to student ratio", prefix: "1:" },
-            { v: 100, label: "A Level pass rate, 2025", suffix: "%", clay: true },
-            { v: 94, label: "O Level students with 5+ passes, 2025", suffix: "%" },
+            { v: 2005, label: "Year founded", plain: true },
+            { v: 45, label: "Students with three straight As, 2024" },
+            { v: 59, label: "A Level candidates on 15+ points, 2024", clay: true },
+            { v: 6, label: "Forms, from Form 1 to Upper Sixth" },
           ].map((s, i) => (
             <StaggerItem
               key={s.label}
@@ -139,7 +141,7 @@ export default function HomePage() {
               )}
             >
               <div className={cn("font-display text-[40px] font-bold leading-none tracking-[-0.04em] sm:text-[52px]", s.clay && "text-clay")}>
-                {s.plain ? s.v : <CountUp value={s.v} prefix={s.prefix} suffix={s.suffix} />}
+                {s.plain ? s.v : <CountUp value={s.v} />}
               </div>
               <div className="mt-2.5 text-sm text-muted-ink sm:text-[15px]">{s.label}</div>
             </StaggerItem>
@@ -176,13 +178,13 @@ export default function HomePage() {
                       <span className={cn("text-[13px]", p.dark ? "text-white/60" : "text-subtle")}>{p.ages}</span>
                     </div>
                     <h3 className="mt-5 font-display text-[30px] font-bold tracking-[-0.03em]">{p.title}</h3>
-                    <p className={cn("mt-3 flex-1 text-[15px] leading-relaxed", p.dark ? "text-[#c9cde0]" : "text-muted-ink")}>{p.body}</p>
+                    <p className={cn("mt-3 flex-1 text-[15px] leading-relaxed", p.dark ? "text-[#c5d0ea]" : "text-muted-ink")}>{p.body}</p>
                     <div className={cn("mt-6 flex items-center justify-between border-t pt-5", p.dark ? "border-white/15" : "border-line")}>
                       <span className="text-[15px] font-semibold">Explore programme</span>
                       <span
                         className={cn(
                           "grid size-10 place-items-center rounded-full border transition-all duration-300 group-hover:-rotate-45",
-                          p.dark ? "border-sand bg-sand text-navy" : "border-line-strong group-hover:border-navy group-hover:bg-navy group-hover:text-white",
+                          p.dark ? "border-sand bg-sand text-white" : "border-line-strong group-hover:border-navy group-hover:bg-navy group-hover:text-white",
                         )}
                       >
                         <ArrowRight className="size-4" />
@@ -196,14 +198,14 @@ export default function HomePage() {
         </Stagger>
       </Container>
 
-      {/* WHY VERSATILE */}
+      {/* WHY FIRST CLASS */}
       <section className="mt-24 px-2 sm:mt-[136px] sm:px-6 lg:px-10">
         <div className="mx-auto max-w-[1360px] overflow-hidden rounded-[32px] bg-navy py-16 sm:rounded-[40px] sm:py-24">
           <Container className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:px-[80px]">
             <div>
-              <SectionHeading tone="dark" eyebrow="Why Versatile" title={["Built to get students into varsity, ", { em: "and ready for it." }]} titleClassName="!text-[38px] sm:!text-5xl" />
+              <SectionHeading tone="dark" eyebrow="Why First Class" title={["Built to get students into university, ", { em: "and ready for it." }]} titleClassName="!text-[38px] sm:!text-5xl" />
               <Reveal delay={0.2}>
-                <p className="mt-7 max-w-[440px] text-lg leading-relaxed text-[#c9cde0]">
+                <p className="mt-7 max-w-[440px] text-lg leading-relaxed text-[#c5d0ea]">
                   We keep classes small, we follow up quickly when a student starts to slip, and we talk to parents often. None of it is complicated, and it works.
                 </p>
               </Reveal>
@@ -217,11 +219,11 @@ export default function HomePage() {
               {reasons.map((r) => (
                 <StaggerItem key={r.n}>
                   <HoverLift className="group h-full rounded-[28px] border border-navy-line bg-navy-soft p-7 transition-colors duration-500 hover:border-sand/50 sm:min-h-[260px]">
-                    <span className="grid size-12 place-items-center rounded-full bg-sand text-sm font-bold text-navy transition-transform duration-500 group-hover:rotate-[360deg]">
+                    <span className="grid size-12 place-items-center rounded-full bg-sand text-sm font-bold text-white transition-transform duration-500 group-hover:rotate-[360deg]">
                       {r.n}
                     </span>
                     <h3 className="mt-10 font-display text-2xl font-bold tracking-[-0.02em] text-white sm:mt-14">{r.title}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-[#b9bed6]">{r.body}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#aebbdc]">{r.body}</p>
                   </HoverLift>
                 </StaggerItem>
               ))}
@@ -233,32 +235,32 @@ export default function HomePage() {
       {/* ACHIEVERS */}
       <Container className="pt-24 sm:pt-[136px]">
         <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
-          <SectionHeading eyebrow="Top achievers · ZIMSSEC 2025" title={["Last year's ", { em: "best results." }]} />
+          <SectionHeading eyebrow="Results · ZIMSEC" title={["Where standards ", { em: "are set." }]} />
           <Reveal delay={0.2}>
             <p className="text-lg leading-relaxed text-muted-ink">
-              Every November our Form 4 and Upper Sixth students sit their ZIMSSEC exams. These are a few of the students who made us proud in 2025.
+              Every November our Form 4 and Upper Sixth students sit their ZIMSEC exams. Our results have made First Class Academy one of Mutare&apos;s leading schools.
             </p>
           </Reveal>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
           <Reveal className="flex flex-col rounded-[32px] bg-navy p-3 text-white">
-            <Photo src="/images/ach-tatenda.jpg" alt="Tatenda Moyo" dark className="aspect-[4/4.3] rounded-[26px]" sizes="(max-width: 1024px) 100vw, 40vw">
+            <Photo src="/images/why-teacher.jpg" alt="First Class Academy A Level students" dark className="aspect-[4/4.3] rounded-[26px]" sizes="(max-width: 1024px) 100vw, 40vw">
               <MotionDiv
                 initial={{ scale: 0.6, rotate: -12, opacity: 0 }}
                 whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.3 }}
-                className="absolute top-4 right-4 flex flex-col items-center rounded-[20px] bg-sand px-5 py-3 text-navy"
+                className="absolute top-4 right-4 flex flex-col items-center rounded-[20px] bg-sand px-5 py-3 text-white"
               >
-                <span className="font-display text-[40px] font-bold leading-none tracking-tight">15</span>
-                <span className="mt-1 text-[10px] font-bold tracking-[0.14em]">POINTS</span>
+                <span className="font-display text-[40px] font-bold leading-none tracking-tight">45</span>
+                <span className="mt-1 text-[10px] font-bold tracking-[0.14em]">STUDENTS</span>
               </MotionDiv>
             </Photo>
             <div className="px-5 pt-7 pb-6">
-              <div className="text-[11px] font-bold tracking-[0.14em] text-sand uppercase">Top A Level result, 2025</div>
-              <div className="mt-3 font-display text-[32px] font-bold tracking-[-0.03em]">Tatenda Moyo</div>
+              <div className="text-[11px] font-bold tracking-[0.14em] text-sand uppercase">ZIMSEC A Level · November 2024</div>
+              <div className="mt-3 font-display text-[32px] font-bold tracking-[-0.03em]">Three straight As</div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-[15px] text-[#c9cde0]">Mathematics, Physics, Chemistry</span>
+                <span className="text-[15px] text-[#c5d0ea]">45 of our candidates scored A in all three subjects</span>
                 <div className="flex gap-1.5">
                   {["A", "A", "A"].map((g, i) => (
                     <MotionSpan
@@ -267,7 +269,7 @@ export default function HomePage() {
                       whileInView={{ y: 0, opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.5 + i * 0.12 }}
-                      className="grid size-9 place-items-center rounded-lg bg-sand text-sm font-bold text-navy"
+                      className="grid size-9 place-items-center rounded-lg bg-sand text-sm font-bold text-white"
                     >
                       {g}
                     </MotionSpan>
@@ -284,8 +286,8 @@ export default function HomePage() {
                   <div className="px-3.5 pt-5 pb-4">
                     <div className="flex items-center justify-between">
                       <span className="font-display text-[34px] font-bold leading-none tracking-tight text-clay">
-                        <CountUp value={a.score} />
-                        <span className="ml-1.5 text-lg">{a.unit}</span>
+                        {a.text ? a.unit : <CountUp value={a.score} />}
+                        {!a.text && a.unit && <span className="ml-1.5 text-lg">{a.unit}</span>}
                       </span>
                       <Badge variant="sand">{a.level}</Badge>
                     </div>

@@ -7,9 +7,9 @@ import { PrismaClient } from "../src/generated/prisma/client";
 
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
-const ROOT_EMAIL = (process.env.ROOT_EMAIL ?? "admin@versatileacademy.co.zw").toLowerCase();
-const ROOT_PASSWORD = process.env.ROOT_PASSWORD ?? "Versatile2026";
-const ROOT_NAME = process.env.ROOT_NAME ?? "Mrs. Rumbidzai Chiweshe";
+const ROOT_EMAIL = (process.env.ROOT_EMAIL ?? "admin@firstclassacademy.co.zw").toLowerCase();
+const ROOT_PASSWORD = process.env.ROOT_PASSWORD ?? "FirstClass2026";
+const ROOT_NAME = process.env.ROOT_NAME ?? "Mr. Stephen Mutsongodza";
 const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "Nyasha2026";
 
 const hash = (pw: string) => Bun.password.hash(pw, { algorithm: "argon2id" });
@@ -41,7 +41,7 @@ const FIRST = [
   "Ruramai", "Natasha", "Michelle", "Brian", "Takunda", "Tinevimbo", "Mazvita", "Paida", "Ruvarashe", "Mukudzei",
 ];
 const LAST = [
-  "Moyo", "Ncube", "Dube", "Sibanda", "Mlambo", "Chikwanha", "Mhlanga", "Mutasa", "Chiweshe", "Maruta",
+  "Moyo", "Ncube", "Dube", "Sibanda", "Mlambo", "Chikwanha", "Mhlanga", "Mutasa", "Chidziva", "Maruta",
   "Gumbo", "Mupfumira", "Banda", "Shumba", "Chirwa", "Gwenzi", "Nyoni", "Sithole", "Mavhunga", "Hove",
   "Maposa", "Chikore", "Zhou", "Marimo", "Mapfumo", "Chiwenga", "Makoni", "Mutendi", "Nyathi", "Ndlovu",
   "Mpofu", "Tshuma", "Chigumba", "Madziva", "Muchena", "Mutasa", "Zvobgo", "Chinyani", "Gondo", "Kambarami",
@@ -97,20 +97,20 @@ const FORMS: { form: number; mean: number; enrolled: number; classes: { name: st
 const NAMED: Record<string, { first: string; last: string; className: string; target: number; drift?: number; adm?: string; attendance?: number }[]> = {
   "1": [
     { first: "Simba", last: "Nyoni", className: "1C", target: 49.5, drift: -2 },
-    { first: "Kuda", last: "Mlambo", className: "1B", target: 71.2, adm: "VA/2026/0031" },
+    { first: "Kuda", last: "Mlambo", className: "1B", target: 71.2, adm: "FCA/2026/0031" },
   ],
   "2": [
     { first: "Takudzwa", last: "Shumba", className: "2A", target: 86.9 },
     { first: "Munashe", last: "Sithole", className: "2B", target: 48.9, attendance: 0.71 },
   ],
   "3": [
-    { first: "Anesu", last: "Chirwa", className: "3A", target: 85.4, drift: 2.1, adm: "VA/2024/0112" },
-    { first: "Blessing", last: "Hove", className: "3B", target: 47.9, drift: -5.3, adm: "VA/2024/0126" },
-    { first: "Kudakwashe", last: "Moyo", className: "3A", target: 74.2, drift: 1.5, adm: "VA/2024/0105" },
-    { first: "Rutendo", last: "Maposa", className: "3B", target: 81.0, drift: 0.8, adm: "VA/2024/0131" },
-    { first: "Ruvimbo", last: "Chikore", className: "3C", target: 70.8, drift: -0.4, adm: "VA/2024/0140" },
-    { first: "Tafara", last: "Zhou", className: "3A", target: 78.9, drift: -1.2, adm: "VA/2024/0098" },
-    { first: "Tinashe", last: "Marimo", className: "3C", target: 63.5, drift: -2.7, adm: "VA/2024/0119" },
+    { first: "Anesu", last: "Chirwa", className: "3A", target: 85.4, drift: 2.1, adm: "FCA/2024/0112" },
+    { first: "Blessing", last: "Hove", className: "3B", target: 47.9, drift: -5.3, adm: "FCA/2024/0126" },
+    { first: "Kudakwashe", last: "Moyo", className: "3A", target: 74.2, drift: 1.5, adm: "FCA/2024/0105" },
+    { first: "Rutendo", last: "Maposa", className: "3B", target: 81.0, drift: 0.8, adm: "FCA/2024/0131" },
+    { first: "Ruvimbo", last: "Chikore", className: "3C", target: 70.8, drift: -0.4, adm: "FCA/2024/0140" },
+    { first: "Tafara", last: "Zhou", className: "3A", target: 78.9, drift: -1.2, adm: "FCA/2024/0098" },
+    { first: "Tinashe", last: "Marimo", className: "3C", target: 63.5, drift: -2.7, adm: "FCA/2024/0119" },
   ],
   "4": [
     { first: "Ropafadzo", last: "Banda", className: "4C", target: 88.2 },
@@ -178,7 +178,7 @@ async function seedRoot() {
     return;
   }
   await prisma.user.create({
-    data: { email: ROOT_EMAIL, fullName: ROOT_NAME, title: "School Head", role: "ROOT", passwordHash: await hash(ROOT_PASSWORD) },
+    data: { email: ROOT_EMAIL, fullName: ROOT_NAME, title: "Director", role: "ROOT", passwordHash: await hash(ROOT_PASSWORD) },
   });
   console.log(`✓ Created root user ${ROOT_EMAIL}`);
 }
@@ -214,11 +214,11 @@ async function seedDemo() {
 
   const usedNames = new Set<string>();
   const usedAdm = new Set<string>(Object.values(NAMED).flat().map((n) => n.adm).filter(Boolean) as string[]);
-  usedAdm.add("VA/2024/0147");
+  usedAdm.add("FCA/2024/0147");
   const seqByYear: Record<number, number> = { 2021: 40, 2022: 40, 2023: 60, 2024: 90, 2025: 20, 2026: 1 };
   const nextAdm = (year: number) => {
     let adm: string;
-    do adm = `VA/${year}/${String(seqByYear[year]++).padStart(4, "0")}`;
+    do adm = `FCA/${year}/${String(seqByYear[year]++).padStart(4, "0")}`;
     while (usedAdm.has(adm));
     usedAdm.add(adm);
     return adm;
@@ -242,7 +242,7 @@ async function seedDemo() {
       const subjectsFor = () => (f.form <= 2 ? JUNIOR : f.form <= 4 ? OLEVEL : pick(ALEVEL_COMBOS));
       const level = f.form <= 4 ? ("O_LEVEL" as const) : ("A_LEVEL" as const);
       if (cls.name === "3B") {
-        plans.push({ first: "Nyasha", last: "Mlambo", form: 3, className: "3B", teacher: cls.teacher, adm: "VA/2024/0147", enrolled: 2024, ability: 76.4, drift: 3.8, attendance: 62 / 64, subjects: OLEVEL, level, fixed: true });
+        plans.push({ first: "Nyasha", last: "Mlambo", form: 3, className: "3B", teacher: cls.teacher, adm: "FCA/2024/0147", enrolled: 2024, ability: 76.4, drift: 3.8, attendance: 62 / 64, subjects: OLEVEL, level, fixed: true });
         count++;
       }
       for (const n of named.filter((n) => n.className === cls.name)) {
@@ -318,8 +318,8 @@ async function seedDemo() {
   console.log(`✓ ${plans.length} students, ${results.length} results, ${reports.length} term reports`);
 
   // Demo parent + student accounts
-  const nyasha = ids.get("VA/2024/0147")!;
-  const kuda = ids.get("VA/2026/0031")!;
+  const nyasha = ids.get("FCA/2024/0147")!;
+  const kuda = ids.get("FCA/2026/0031")!;
   const demoHash = await hash(DEMO_PASSWORD);
   await prisma.user.create({
     data: {
@@ -330,7 +330,7 @@ async function seedDemo() {
   await prisma.user.create({
     data: { fullName: "Nyasha Mlambo", title: "Student", role: "STUDENT", passwordHash: demoHash, studentId: nyasha },
   });
-  console.log("✓ Demo parent tendai.mlambo@example.com and student VA/2024/0147");
+  console.log("✓ Demo parent tendai.mlambo@example.com and student FCA/2024/0147");
 }
 
 try {

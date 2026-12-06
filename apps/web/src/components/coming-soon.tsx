@@ -30,7 +30,7 @@ export function ComingSoon({
       transition={{ duration: 0.8, ease: EASE }}
       className={cn("relative overflow-hidden rounded-[32px] bg-navy px-6 py-16 text-center text-white sm:rounded-[40px] sm:px-12 sm:py-24", className)}
     >
-      <div aria-hidden className="absolute -top-32 left-1/2 h-80 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(216_185_142/0.35),transparent)] blur-2xl" />
+      <div aria-hidden className="absolute -top-32 left-1/2 h-80 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(230_57_70/0.35),transparent)] blur-2xl" />
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
@@ -46,7 +46,7 @@ export function ComingSoon({
           initial={{ scale: 0, rotate: -30 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 180, damping: 12, delay: 0.2 }}
-          className="mx-auto grid size-16 place-items-center rounded-2xl bg-sand text-navy"
+          className="mx-auto grid size-16 place-items-center rounded-2xl bg-sand text-white"
         >
           <Sparkles className="size-7" />
         </motion.div>
@@ -57,8 +57,8 @@ export function ComingSoon({
         <h1 className="mx-auto mt-6 max-w-[640px] font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[60px]">
           Coming <span className="accent-serif text-sand">soon.</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-[520px] text-lg leading-relaxed text-[#c9cde0]">
-          <span className="font-semibold text-white">{name}</span> isn&apos;t part of this demo yet. It&apos;s planned for the full build of the Versatile Academy website and
+        <p className="mx-auto mt-5 max-w-[520px] text-lg leading-relaxed text-[#c5d0ea]">
+          <span className="font-semibold text-white">{name}</span> isn&apos;t part of this demo yet. It&apos;s planned for the full build of the First Class Academy website and
           results portal.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

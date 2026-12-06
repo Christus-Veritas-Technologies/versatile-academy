@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HoverLift, MotionDiv, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ContactForm } from "@/components/site/contact-form";
+import { LogoMark } from "@/components/site/logo";
 import { Container, SectionHeading } from "@/components/site/section-heading";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SITE } from "@/lib/site";
@@ -12,12 +13,15 @@ export const metadata: Metadata = {
   description: "Questions about admissions, fees or the results portal? Send us a message and the office will reply within a day.",
 };
 
+type ContactCard = { label: string; title: string; sub?: string; link?: string; href: string; external?: boolean; dark?: boolean };
+
+// Cards only show for details the school has confirmed (see lib/site.ts).
 const cards = [
-  { label: "Visit", title: "3–7 Josiah Tongogara, Palmerston, Mutare", link: "Get directions →", href: SITE.mapsHref, external: true },
-  { label: "Call", title: SITE.phone, sub: "Mon – Fri, 8 am – 4 pm", href: SITE.phoneHref },
-  { label: "Email", title: "hello@versatile academy.co.zw", sub: "Reply within a day", href: `mailto:${SITE.email}` },
+  SITE.address && { label: "Visit", title: SITE.address, link: SITE.mapsHref ? "Get directions →" : undefined, href: SITE.mapsHref || "#", external: true },
+  SITE.phone && { label: "Call", title: SITE.phone, sub: "Mon – Fri, 8 am – 4 pm", href: SITE.phoneHref },
+  SITE.email && { label: "Email", title: SITE.email.replace("@", "@\u200b"), sub: "Reply within a day", href: `mailto:${SITE.email}` },
   { label: "Open day", title: "Sat, 12 Dec 2026", link: "Book a place →", href: "/contact?topic=School%20tour", dark: true },
-];
+].filter(Boolean) as ContactCard[];
 
 export default function ContactPage() {
   return (
@@ -67,21 +71,30 @@ export default function ContactPage() {
             ))}
           </Stagger>
           <Reveal delay={0.2} className="relative min-h-[300px] flex-1 overflow-hidden rounded-[28px] border border-line stripes">
-            <iframe
-              title="Map showing Versatile Academy in Palmerston, Mutare"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=32.6385%2C-18.9805%2C32.6715%2C-18.9575&layer=mapnik"
-              className="absolute inset-0 size-full grayscale-[0.85] sepia-[0.25] contrast-[0.95]"
-              loading="lazy"
-            />
+            {SITE.mapEmbed ? (
+              <iframe
+                title={`Map showing ${SITE.name}`}
+                src={SITE.mapEmbed}
+                className="absolute inset-0 size-full grayscale-[0.85] sepia-[0.25] contrast-[0.95]"
+                loading="lazy"
+              />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center">
+                <LogoMark size={120} className="opacity-90" />
+              </div>
+            )}
             <div className="pointer-events-none absolute inset-0 bg-cream/10" />
             <MotionDiv
               initial={{ y: -30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 260, damping: 12, delay: 0.5 }}
-              className="pointer-events-none absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center"
+              className={cn(
+                "pointer-events-none absolute left-1/2 flex -translate-x-1/2 flex-col items-center",
+                SITE.mapEmbed ? "top-1/2 -translate-y-full" : "bottom-6",
+              )}
             >
-              <span className="rounded-full bg-navy px-4 py-2 text-[13px] font-bold whitespace-nowrap text-white shadow-float">Versatile Academy</span>
+              <span className="rounded-full bg-navy px-4 py-2 text-[13px] font-bold whitespace-nowrap text-white shadow-float">{SITE.name}</span>
               <span className="relative mt-3 flex size-4">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-clay opacity-60" />
                 <span className="relative inline-flex size-4 rounded-full border-[3px] border-white bg-clay" />

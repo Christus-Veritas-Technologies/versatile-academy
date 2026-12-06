@@ -1,6 +1,6 @@
-# Versatile Academy
+# First Class Academy
 
-Website and results portal for **Versatile Academy**, Palmerston, Mutare: *VA for Varsity*.
+Website and results portal for **First Class Academy**, Mutare: *Where standards are set*.
 
 A Turborepo monorepo (pnpm workspaces) with two apps:
 
@@ -13,7 +13,7 @@ A Turborepo monorepo (pnpm workspaces) with two apps:
 
 ```bash
 pnpm install
-docker run -d --name va-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=versatile -p 5432:5432 postgres:17-alpine
+docker run -d --name fca-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=firstclass -p 5432:5432 postgres:17-alpine
 cp apps/server/.env.example apps/server/.env      # adjust if needed
 pnpm --filter server exec prisma migrate deploy
 pnpm db:seed
@@ -36,9 +36,9 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 
 | Who | Login | Password |
 | --- | --- | --- |
-| Root / School Head | `ROOT_EMAIL` (default `admin@versatileacademy.co.zw`) | `ROOT_PASSWORD` |
+| Root / School Head | `ROOT_EMAIL` (default `admin@firstclassacademy.co.zw`) | `ROOT_PASSWORD` |
 | Demo parent (Nyasha & Kuda Mlambo) | `tendai.mlambo@example.com` | `DEMO_PASSWORD` (default `Nyasha2026`) |
-| Demo student | `VA/2024/0147` | `DEMO_PASSWORD` |
+| Demo student | `FCA/2024/0147` | `DEMO_PASSWORD` |
 
 The seed also creates 602 students across Forms 1 to Upper Sixth with three terms of 2026 results. It only
 runs the demo part on an empty database, and never overwrites the root password unless
@@ -50,3 +50,9 @@ runs the demo part on an empty database, and never overwrites the root password 
   "Coming soon · This is a demo" page.
 - Parent portal: **Results** and **Report cards** (print / save as PDF) work. Fee receipts and Profile are "coming soon".
 - Mark-sheet progress on the dashboard is illustrative; everything else is computed from the database.
+
+## Brand
+
+All school-specific facts (name, motto, address, phone, admission-number prefix) live in
+`apps/web/src/lib/site.ts` and `apps/server/src/brand.ts`. Colours are the tokens at the top of
+`apps/web/src/app/globals.css`, and the logo is `apps/web/public/logo.svg`.

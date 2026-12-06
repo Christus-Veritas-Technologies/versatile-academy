@@ -7,11 +7,11 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-versatile}
+      POSTGRES_USER: ${POSTGRES_USER:-firstclass}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB:-versatile}
+      POSTGRES_DB: ${POSTGRES_DB:-firstclass}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - fca_pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -29,13 +29,13 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgresql://${POSTGRES_USER:-versatile}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-versatile}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-firstclass}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-firstclass}?schema=public
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
       WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
       COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
-      ROOT_EMAIL: ${ROOT_EMAIL:-admin@versatileacademy.co.zw}
+      ROOT_EMAIL: ${ROOT_EMAIL:-admin@firstclassacademy.co.zw}
       ROOT_PASSWORD: ${ROOT_PASSWORD:?Set ROOT_PASSWORD}
-      ROOT_NAME: ${ROOT_NAME:-Mrs. Rumbidzai Chiweshe}
+      ROOT_NAME: ${ROOT_NAME:-Mr. Stephen Mutsongodza}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-Nyasha2026}
     expose:
       - "3001"
@@ -55,4 +55,4 @@ services:
       - "3000"
 
 volumes:
-  pgdata:
+  fca_pgdata:

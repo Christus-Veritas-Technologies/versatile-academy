@@ -134,7 +134,7 @@ export function ResultsView() {
                     active ? "border-navy bg-white text-navy shadow-soft" : "border-line-strong bg-transparent text-ink-soft hover:bg-white",
                   )}
                 >
-                  <span className={cn("grid size-7 place-items-center rounded-full text-[10px] font-bold", active ? "bg-sand text-navy" : "bg-[#ece5d8]")}>
+                  <span className={cn("grid size-7 place-items-center rounded-full text-[10px] font-bold", active ? "bg-sand text-white" : "bg-[#e2e8f3]")}>
                     {initials(`${c.firstName} ${c.lastName}`)}
                   </span>
                   {c.firstName} · {c.formLabel}
@@ -255,7 +255,7 @@ function Kpis({ d }: { d: ResultsResponse }) {
           <span className="text-xl">%</span>
         </div>
         {s.change !== null && (
-          <div className={cn("mt-3 flex items-center gap-1 text-xs font-semibold", up ? "text-sand" : "text-[#f3b6a5]")}>
+          <div className={cn("mt-3 flex items-center gap-1 text-xs font-semibold", up ? "text-sand" : "text-[#ffb3bb]")}>
             {up ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />}
             {Math.abs(s.change)} {up ? "up" : "down"} from last term
           </div>
@@ -308,7 +308,7 @@ function ResultsTable({ d }: { d: ResultsResponse }) {
     <div className="mt-4 overflow-hidden rounded-[28px] border border-line bg-white p-2 sm:p-3">
       {/* desktop table */}
       <div className="hidden md:block">
-        <div className="grid grid-cols-[1.6fr_0.6fr_0.7fr_1.7fr_0.6fr_0.7fr_1fr] items-center gap-3 rounded-2xl bg-[#f4efe6] px-5 py-3.5 text-[11px] font-bold tracking-[0.1em] text-subtle uppercase">
+        <div className="grid grid-cols-[1.6fr_0.6fr_0.7fr_1.7fr_0.6fr_0.7fr_1fr] items-center gap-3 rounded-2xl bg-[#eef2f9] px-5 py-3.5 text-[11px] font-bold tracking-[0.1em] text-subtle uppercase">
           <span>Subject</span>
           <span>CA /30</span>
           <span>Exam /70</span>
@@ -325,7 +325,7 @@ function ResultsTable({ d }: { d: ResultsResponse }) {
             transition={{ delay: 0.15 + i * 0.04, ease: EASE }}
             className={cn(
               "grid grid-cols-[1.6fr_0.6fr_0.7fr_1.7fr_0.6fr_0.7fr_1fr] items-center gap-3 border-b border-line px-5 py-4 text-[15px] last:border-0",
-              r.subject === best && "rounded-xl bg-[#f7f1e6]",
+              r.subject === best && "rounded-xl bg-[#fdeef0]",
             )}
           >
             <span className="font-semibold">{r.subject}</span>
@@ -333,7 +333,7 @@ function ResultsTable({ d }: { d: ResultsResponse }) {
             <span className="text-ink-soft tabular-nums">{r.exam}</span>
             <span className="flex items-center gap-3">
               <span className={cn("w-8 font-display text-lg font-bold tabular-nums", r.subject === best && "text-clay")}>{r.total}</span>
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#ece5d8]">
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e2e8f3]">
                 <motion.span
                   className={cn("block h-full rounded-full", barTone(r.total, r.subject === best))}
                   initial={{ width: 0 }}
@@ -357,7 +357,7 @@ function ResultsTable({ d }: { d: ResultsResponse }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 + i * 0.03 }}
-            className={cn("px-3 py-4", r.subject === best && "rounded-xl bg-[#f7f1e6]")}
+            className={cn("px-3 py-4", r.subject === best && "rounded-xl bg-[#fdeef0]")}
           >
             <div className="flex items-center justify-between gap-3">
               <span className="font-semibold">{r.subject}</span>
@@ -366,7 +366,7 @@ function ResultsTable({ d }: { d: ResultsResponse }) {
                 <GradeChip grade={r.grade} />
               </span>
             </div>
-            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[#ece5d8]">
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[#e2e8f3]">
               <motion.span
                 className={cn("block h-full rounded-full", barTone(r.total, r.subject === best))}
                 initial={{ width: 0 }}

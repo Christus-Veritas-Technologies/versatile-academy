@@ -8,13 +8,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-navy text-white hover:bg-navy-deep hover:shadow-[0_14px_30px_-12px_rgb(23_32_74/0.55)]",
-        sand: "bg-sand text-navy hover:bg-[#cfac7d] hover:shadow-[0_14px_30px_-12px_rgb(158_75_54/0.45)]",
+        default: "bg-navy text-white hover:bg-navy-deep hover:shadow-[0_14px_30px_-12px_rgb(13_43_107/0.55)]",
+        sand: "bg-sand text-white hover:bg-[#cc2a37] hover:shadow-[0_14px_30px_-12px_rgb(193_18_31/0.45)]",
         outline: "border border-line-strong bg-white text-navy hover:border-navy/40 hover:bg-cream",
         ghostLight: "border border-white/25 bg-transparent text-white hover:border-white/60 hover:bg-white/5",
         ghost: "text-ink-soft hover:bg-sand-soft hover:text-navy",
         link: "rounded-none px-0 text-clay underline-offset-4 hover:underline",
-        destructive: "bg-clay text-white hover:bg-[#87402e]",
+        destructive: "bg-clay text-white hover:bg-[#9b0e19]",
       },
       size: {
         default: "h-12 px-6 text-[15px]",
@@ -46,7 +46,7 @@ function ButtonKnob({ className, tone = "sand" }: { className?: string; tone?: "
       aria-hidden
       className={cn(
         "-mr-3.5 grid size-10 place-items-center rounded-full text-lg transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-rotate-12",
-        tone === "sand" ? "bg-sand text-navy" : "bg-navy text-white",
+        tone === "sand" ? "bg-sand text-white" : "bg-navy text-white",
         className,
       )}
     >

@@ -9,7 +9,7 @@ export function CtaBand() {
   return (
     <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[120px]">
       <Reveal y={40} className="relative overflow-hidden rounded-[32px] bg-navy px-6 py-16 text-center sm:rounded-[40px] sm:px-12 sm:py-[104px]">
-        <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(216_185_142/0.38),transparent)] blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(230_57_70/0.38),transparent)] blur-2xl" />
         <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-40 size-[340px] rounded-full border border-white/10 sm:size-[420px]" />
         <div aria-hidden className="pointer-events-none absolute -right-4 -bottom-40 size-[260px] rounded-full border border-white/10 sm:size-[340px]" />
         <div className="relative">
@@ -18,9 +18,9 @@ export function CtaBand() {
             Admissions 2027
           </div>
           <h2 className="mx-auto mt-5 max-w-[720px] font-display text-[40px] font-bold leading-[1.02] tracking-[-0.045em] text-white sm:text-[64px]">
-            Give your child <span className="accent-serif text-sand">the key</span> to varsity.
+            Give your child a <span className="accent-serif text-sand">first class</span> start.
           </h2>
-          <p className="mx-auto mt-6 max-w-[560px] text-base leading-relaxed text-[#c9cde0] sm:text-lg">
+          <p className="mx-auto mt-6 max-w-[560px] text-base leading-relaxed text-[#c5d0ea] sm:text-lg">
             Form 1 and Lower Sixth places for 2027 are filling up. Come and see the school, meet our teachers and ask us anything.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -50,8 +50,9 @@ export function Footer() {
             <div>
               <Logo size={56} />
               <p className="mt-5 max-w-[340px] text-[15px] leading-relaxed text-muted-ink">
-                A secondary school in Palmerston, Mutare, taking students from Form 1 to Upper Sixth and on to university. Where learning is evidently real.
+                A secondary school taking students from Form 1 to Upper Sixth and on to university. {SITE.tagline}
               </p>
+              {SITE.facebook && (
               <a
                 href={SITE.facebook}
                 target="_blank"
@@ -59,8 +60,9 @@ export function Footer() {
                 className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-[13px] font-semibold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
               >
                 <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden><path d="M14 8.5V6.6c0-.8.5-1.1 1-1.1h2.4V2.1L14.2 2C10.9 2 10.2 4.4 10.2 6v2.5H8v3.6h2.2V22H14v-9.9h2.9l.4-3.6H14z" /></svg>
-                Facebook · Versatile Academy Mutare
+                Facebook · {SITE.name}
               </a>
+              )}
             </div>
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
               {FOOTER.map((col) => (
@@ -80,27 +82,33 @@ export function Footer() {
               <div className="col-span-2 sm:col-span-1">
                 <div className="font-display text-base font-bold text-navy">Contact</div>
                 <ul className="mt-4 space-y-3 text-[15px] text-muted-ink">
-                  <li>
-                    <a href={SITE.mapsHref} target="_blank" rel="noreferrer" className="hover:text-clay">
-                      {SITE.address}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={SITE.phoneHref} className="hover:text-clay">
-                      {SITE.phone}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={`mailto:${SITE.email}`} className="break-all hover:text-clay">
-                      {SITE.email}
-                    </a>
-                  </li>
+                  {SITE.address && (
+                    <li>
+                      <a href={SITE.mapsHref || undefined} target="_blank" rel="noreferrer" className="hover:text-clay">
+                        {SITE.address}
+                      </a>
+                    </li>
+                  )}
+                  {SITE.phone && (
+                    <li>
+                      <a href={SITE.phoneHref} className="hover:text-clay">
+                        {SITE.phone}
+                      </a>
+                    </li>
+                  )}
+                  {SITE.email && (
+                    <li>
+                      <a href={`mailto:${SITE.email}`} className="break-all hover:text-clay">
+                        {SITE.email}
+                      </a>
+                    </li>
+                  )}
                 </ul>
               </div>
             </div>
           </div>
           <div className="mt-16 flex flex-col gap-4 border-t border-line py-7 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
-            <span>© {2026} Versatile Academy. All rights reserved.</span>
+            <span>© {2026} {SITE.name}. All rights reserved.</span>
             <div className="flex flex-wrap gap-5">
               {["Privacy policy", "Terms of use", "Safeguarding"].map((l) => (
                 <Link key={l} href={soon(l)} className="underline underline-offset-4 hover:text-clay">

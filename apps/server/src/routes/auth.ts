@@ -13,12 +13,13 @@ import {
 import { rateLimit } from "../lib/rate-limit";
 import { validate } from "../lib/validate";
 
-const ADMISSION_RE = /^VA\/\d{4}\/\d{4}$/;
+import { ADMISSION_RE, BRAND } from "../brand";
+
 const admissionNo = z
   .string()
   .trim()
   .toUpperCase()
-  .regex(ADMISSION_RE, "Use the format VA/2024/0147");
+  .regex(ADMISSION_RE, `Use the format ${BRAND.sampleAdmissionNo}`);
 
 const phone = z
   .string()

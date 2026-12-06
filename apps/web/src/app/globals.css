@@ -10,23 +10,23 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Brand */
-  --color-navy: #17204a;
-  --color-navy-deep: #0f1533;
-  --color-navy-soft: #1f2a5c;
-  --color-navy-line: #2c3770;
-  --color-sand: #d8b98e;
-  --color-sand-soft: #f1e4cf;
-  --color-sand-wash: #efe3cf;
-  --color-clay: #9e4b36;
-  --color-clay-soft: #f6dfd6;
-  --color-cream: #f7f4ee;
+  --color-navy: #0d2b6b;
+  --color-navy-deep: #081b47;
+  --color-navy-soft: #16397f;
+  --color-navy-line: #2b4c93;
+  --color-sand: #e63946;
+  --color-sand-soft: #e6edfb;
+  --color-sand-wash: #fdecee;
+  --color-clay: #c1121f;
+  --color-clay-soft: #fbdde0;
+  --color-cream: #f4f6fb;
   --color-paper: #ffffff;
-  --color-ink: #17204a;
-  --color-ink-soft: #4a5070;
-  --color-muted-ink: #5b6077;
-  --color-subtle: #6b6f84;
-  --color-line: #ece6da;
-  --color-line-strong: #e5ded1;
+  --color-ink: #0d2b6b;
+  --color-ink-soft: #3d4a6b;
+  --color-muted-ink: #586380;
+  --color-subtle: #6a7591;
+  --color-line: #e3e8f2;
+  --color-line-strong: #d3dbea;
   --color-mint: #e3f1e6;
   --color-mint-ink: #2f6b45;
 
@@ -41,7 +41,7 @@
   --color-primary-foreground: #ffffff;
   --color-secondary: var(--color-sand-soft);
   --color-secondary-foreground: var(--color-navy);
-  --color-muted: #f1ece2;
+  --color-muted: #eaeff8;
   --color-muted-foreground: var(--color-muted-ink);
   --color-accent: var(--color-sand-soft);
   --color-accent-foreground: var(--color-navy);
@@ -56,9 +56,9 @@
   --radius-xl: 1.75rem;
   --radius-2xl: 2rem;
 
-  --shadow-float: 0 28px 56px -18px rgb(23 32 74 / 0.3);
-  --shadow-soft: 0 16px 40px -20px rgb(23 32 74 / 0.18);
-  --shadow-lift: 0 40px 100px -40px rgb(23 32 74 / 0.35);
+  --shadow-float: 0 28px 56px -18px rgb(13 43 107 / 0.3);
+  --shadow-soft: 0 16px 40px -20px rgb(13 43 107 / 0.18);
+  --shadow-lift: 0 40px 100px -40px rgb(13 43 107 / 0.35);
 
   --animate-marquee: marquee 40s linear infinite;
   @keyframes marquee {
@@ -101,10 +101,10 @@
 
 /* The striped "photo pending" placeholder from the design, used behind images while they load. */
 @utility stripes {
-  background: repeating-linear-gradient(135deg, #eae3d5 0 14px, #e3dbcb 14px 28px);
+  background: repeating-linear-gradient(135deg, #e6ebf5 0 14px, #dce3f0 14px 28px);
 }
 @utility stripes-dark {
-  background: repeating-linear-gradient(135deg, #1f2a5c 0 14px, #1b2552 14px 28px);
+  background: repeating-linear-gradient(135deg, #16397f 0 14px, #123270 14px 28px);
 }
 
 /* Italic serif accent used inside display headlines */

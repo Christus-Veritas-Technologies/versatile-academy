@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Academics",
-  description: "The ZIMSSEC curriculum from Form 1 to Upper Sixth, taught in small classes by teachers who love their subjects.",
+  description: "The ZIMSEC curriculum from Form 1 to Upper Sixth, taught in small classes by teachers who love their subjects.",
 };
 
 const junior = ["English Language", "Mathematics", "Combined Science", "Heritage Studies", "Geography", "History", "Shona / Ndebele", "Computer Science", "Agriculture"];
@@ -22,7 +22,7 @@ const streams = [
 ];
 const aLevel = [
   "Past-paper practice every week",
-  "Mock exams every term, marked like ZIMSSEC",
+  "Mock exams every term, marked like ZIMSEC",
   "Help with university and scholarship applications",
   "Leadership roles as prefects and club captains",
 ];
@@ -56,7 +56,7 @@ export default function AcademicsPage() {
           <SectionHeading as="h1" eyebrow="Academics" title={["Rigorous teaching, ", { em: "personal" }, " attention."]} />
           <Reveal delay={0.4}>
             <p className="text-lg leading-relaxed text-muted-ink">
-              We follow the ZIMSSEC curriculum from Form 1 to Upper Sixth, taught in small classes by teachers who love their subjects.
+              We follow the ZIMSEC curriculum from Form 1 to Upper Sixth, taught in small classes by teachers who love their subjects.
             </p>
             <ProgrammeJump />
           </Reveal>
@@ -82,7 +82,7 @@ export default function AcademicsPage() {
             <Stagger className="mt-4 flex flex-wrap gap-2" stagger={0.04}>
               {junior.map((s) => (
                 <StaggerItem key={s}>
-                  <span className="inline-block rounded-full bg-[#f1ece2] px-3.5 py-2 text-sm font-medium transition-colors hover:bg-sand-soft">{s}</span>
+                  <span className="inline-block rounded-full bg-[#eaeff8] px-3.5 py-2 text-sm font-medium transition-colors hover:bg-sand-soft">{s}</span>
                 </StaggerItem>
               ))}
             </Stagger>
@@ -99,13 +99,13 @@ export default function AcademicsPage() {
             </div>
             <h2 className="mt-5 font-display text-[40px] font-bold tracking-[-0.04em] sm:text-[48px]">O Level</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted-ink">
-              Students pick their O Level subjects at the start of Form 3 and sit ZIMSSEC exams at the end of Form 4. Everyone takes English and Maths, and most write eight to
+              Students pick their O Level subjects at the start of Form 3 and sit ZIMSEC exams at the end of Form 4. Everyone takes English and Maths, and most write eight to
               ten subjects.
             </p>
             <Stagger className="mt-8 grid gap-3 sm:grid-cols-3">
               {streams.map((s) => (
                 <StaggerItem key={s.title}>
-                  <HoverLift className="h-full rounded-[20px] bg-[#f4efe6] p-5">
+                  <HoverLift className="h-full rounded-[20px] bg-[#eef2f9] p-5">
                     <div className="font-display text-lg font-bold">{s.title}</div>
                     <p className="mt-2 text-sm leading-relaxed text-muted-ink">{s.body}</p>
                   </HoverLift>
@@ -126,13 +126,13 @@ export default function AcademicsPage() {
               <span className="text-white/60">Lower &amp; Upper Sixth</span>
             </div>
             <h2 className="mt-5 font-display text-[40px] font-bold tracking-[-0.04em] sm:text-[48px]">A Level</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-[#c9cde0]">
+            <p className="mt-4 text-[17px] leading-relaxed text-[#c5d0ea]">
               Three subjects, studied in depth over two years in classes of 15 or fewer. Each subject is graded A to E, for a top score of 15 points.
             </p>
             <Stagger className="mt-8 grid gap-5 sm:grid-cols-2">
               {aLevel.map((a) => (
                 <StaggerItem key={a} className="flex items-start gap-3">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sand text-navy">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sand text-white">
                     <Check className="size-3.5" strokeWidth={3} />
                   </span>
                   <span className="text-[15px] font-medium">{a}</span>
@@ -146,7 +146,7 @@ export default function AcademicsPage() {
       {/* SCHOOL DAY */}
       <Container className="pt-24 sm:pt-32">
         <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
-          <SectionHeading eyebrow="The school day" title={["A day at ", { em: "VA." }]} />
+          <SectionHeading eyebrow="The school day" title={["A day at ", { em: "FCA." }]} />
           <Reveal delay={0.2}>
             <p className="text-lg leading-relaxed text-muted-ink">Mornings are for lessons. Afternoons are for clubs, sport and quiet study with a teacher close by.</p>
           </Reveal>
@@ -164,7 +164,7 @@ export default function AcademicsPage() {
               <div className="font-display text-[30px] font-bold tracking-[-0.03em]">{d.t}</div>
               <div className={cn("mt-4 h-0.5 w-7 transition-all duration-500 group-hover:w-14", d.tone === "sand" ? "bg-clay" : "bg-sand")} />
               <div className="mt-5 font-bold">{d.title}</div>
-              <div className={cn("mt-1.5 text-sm leading-relaxed", d.tone === "navy" ? "text-[#b9bed6]" : "text-muted-ink")}>{d.body}</div>
+              <div className={cn("mt-1.5 text-sm leading-relaxed", d.tone === "navy" ? "text-[#aebbdc]" : "text-muted-ink")}>{d.body}</div>
             </StaggerItem>
           ))}
         </Stagger>

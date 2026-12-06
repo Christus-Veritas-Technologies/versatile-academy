@@ -10,18 +10,18 @@ const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Versatile Academy · VA for Varsity", template: "%s · Versatile Academy" },
+  title: { default: `${SITE.name} · ${SITE.motto}`, template: `%s · ${SITE.name}` },
   description:
-    "A secondary school in Palmerston, Mutare, taking students from Form 1 to Upper Sixth and on to university. ZIMSSEC O & A Level, with an online results portal.",
+    `${SITE.name} is a secondary school taking students from Form 1 to Upper Sixth and on to university. ZIMSEC O & A Level, with an online results portal.`,
   openGraph: {
-    title: "Versatile Academy · VA for Varsity",
-    description: "The key to varsity starts here. Form 1 to Upper Sixth in Palmerston, Mutare.",
+    title: `${SITE.name} · ${SITE.motto}`,
+    description: "A first class education from Form 1 to Upper Sixth.",
     images: ["/images/hero-class.jpg"],
     type: "website",
   },
 };
 
-export const viewport: Viewport = { themeColor: "#17204A" };
+export const viewport: Viewport = { themeColor: "#0D2B6B" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

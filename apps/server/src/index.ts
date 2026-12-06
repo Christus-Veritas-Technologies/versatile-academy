@@ -4,6 +4,7 @@ import { HTTPException } from "hono/http-exception";
 import { logger } from "hono/logger";
 import { secureHeaders } from "hono/secure-headers";
 import { prisma } from "./db";
+import { BRAND } from "./brand";
 import { env } from "./env";
 import { auth } from "./routes/auth";
 import { contact } from "./routes/contact";
@@ -24,7 +25,7 @@ app.use(
   }),
 );
 
-app.get("/", (c) => c.json({ name: "Versatile Academy API", status: "ok" }));
+app.get("/", (c) => c.json({ name: `${BRAND.name} API`, status: "ok" }));
 app.get("/health", async (c) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
@@ -47,6 +48,6 @@ app.onError((err, c) => {
   return c.json({ error: "Something went wrong on our side. Please try again." }, 500);
 });
 
-console.log(`Versatile Academy API listening on :${env.PORT}`);
+console.log(`${BRAND.name} API listening on :${env.PORT}`);
 
 export default { port: env.PORT, fetch: app.fetch };

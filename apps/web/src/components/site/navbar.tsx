@@ -54,7 +54,7 @@ export function Navbar() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "mx-auto flex h-[68px] max-w-[1200px] items-center justify-between rounded-full border border-line bg-white/95 py-2 pr-2 pl-2.5 backdrop-blur-xl transition-shadow duration-500 lg:h-[76px] lg:pr-3",
-          scrolled ? "shadow-[0_20px_50px_-24px_rgb(23_32_74/0.35)]" : "shadow-soft",
+          scrolled ? "shadow-[0_20px_50px_-24px_rgb(13_43_107/0.35)]" : "shadow-soft",
         )}
       >
         <Logo size={48} className="min-w-0" />

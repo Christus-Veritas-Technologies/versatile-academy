@@ -13,7 +13,7 @@ function Progress({
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-[#ece5d8]", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-[#e2e8f3]", className)}
       value={value}
       {...props}
     >

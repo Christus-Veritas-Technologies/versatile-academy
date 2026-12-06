@@ -1,15 +1,35 @@
+/**
+ * Every school-specific fact lives here so the brand can be swapped in one place.
+ * Items marked TODO(brand) still need confirming with the school.
+ */
 export const SITE = {
-  name: "Versatile Academy",
-  motto: "VA for Varsity",
-  tagline: "Where learning is evidently real.",
-  address: "3–7 Josiah Tongogara, Palmerston, Mutare",
-  phone: "+263 78 876 2360",
-  phoneHref: "tel:+263788762360",
-  email: "hello@versatileacademy.co.zw",
-  facebook: "https://www.facebook.com/search/top?q=Versatile%20Academy%20Mutare",
-  mapsHref: "https://www.google.com/maps/search/?api=1&query=Josiah+Tongogara+Palmerston+Mutare",
+  name: "First Class Academy",
+  shortName: "FCA",
+  /** The school's double-barrelled motto (Herald / Manica Post coverage). */
+  motto: "Where standards are set",
+  mottoLines: ["Where standards", "are set."] as const,
+  secondMotto: "Carrying you over and beyond",
+  tagline: "Where standards are set. Carrying you over and beyond.",
+  founded: 2005,
+  founders: "Mr and Mrs Mutsongodza",
+  group: "First Class Group of Schools",
+  address: "5629 Chimanimani Road, Sakubva, Mutare",
+  city: "Mutare",
+  phone: "+263 20 61933",
+  phoneHref: "tel:+2632061933",
+  /** TODO(brand): the school's real email; empty hides it. */
+  email: "",
+  facebook: "",
+  mapsHref: "https://www.google.com/maps/search/?api=1&query=First+Class+Academy+Mutare",
+  /** OpenStreetMap embed URL for the campus (export -> embed). Empty shows a placeholder panel. */
+  mapEmbed: "",
+  /** Admission numbers look like FCA/2024/0147. */
+  admissionPrefix: "FCA",
+  sampleAdmissionNo: "FCA/2024/0147",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
+
+export const ADMISSION_RE = new RegExp(`^${SITE.admissionPrefix}\\/\\d{4}\\/\\d{4}$`, "i");
 
 export const NAV = [
   { href: "/", label: "Home" },

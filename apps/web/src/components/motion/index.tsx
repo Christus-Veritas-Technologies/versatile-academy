@@ -117,7 +117,7 @@ export function CountUp({
 
 /**
  * Word-by-word headline reveal. Pass segments so serif-accent words keep their styling:
- * <WordReveal parts={["The key to ", { text: "varsity", className: "accent-serif text-clay" }, " starts here."]} />
+ * <WordReveal parts={["A ", { text: "first class", className: "accent-serif text-clay" }, " start."]} />
  */
 export type WordPart = string | { text: string; className?: string };
 

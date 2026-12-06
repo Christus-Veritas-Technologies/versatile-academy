@@ -1,5 +1,5 @@
 {
-  "name": "versatile-academy",
+  "name": "first-class-academy",
   "private": true,
   "scripts": {
     "dev": "turbo run dev",

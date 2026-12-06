@@ -350,7 +350,7 @@ function TopStudents({ d }: { d: OverviewData }) {
             transition={{ delay: 0.1 + i * 0.07 }}
             className="flex items-center gap-3 py-3.5"
           >
-            <span className={cn("grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold", i === 0 ? "bg-sand text-navy" : "bg-[#f1ece2]")}>{i + 1}</span>
+            <span className={cn("grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold", i === 0 ? "bg-sand text-white" : "bg-[#eaeff8]")}>{i + 1}</span>
             <div className="min-w-0 flex-1">
               <div className="truncate font-bold">{s.name}</div>
               <div className="text-xs text-subtle">{s.detail}</div>
@@ -375,7 +375,7 @@ function SubjectAverages({ d }: { d: OverviewData }) {
         {d.subjectAverages.map((s, i) => (
           <div key={s.name} className="grid grid-cols-[130px_1fr_44px] items-center gap-3 text-sm sm:grid-cols-[160px_1fr_48px]">
             <span className="truncate font-medium">{s.name}</span>
-            <span className="h-2 overflow-hidden rounded-full bg-[#ece5d8]">
+            <span className="h-2 overflow-hidden rounded-full bg-[#e2e8f3]">
               <motion.span
                 className={cn("block h-full rounded-full", s.average === lowest ? "bg-clay" : "bg-navy")}
                 initial={{ width: 0 }}
@@ -407,7 +407,7 @@ function NeedsAttention({ d }: { d: OverviewData }) {
             transition={{ delay: 0.1 + i * 0.07 }}
             className="flex items-center gap-3 py-3.5"
           >
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1ece2] text-xs font-bold">{s.initials}</span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eaeff8] text-xs font-bold">{s.initials}</span>
             <div className="min-w-0 flex-1">
               <div className="truncate">
                 <span className="font-bold">{s.name}</span> <span className="text-xs text-subtle">· {s.detail}</span>
@@ -491,7 +491,7 @@ function StudentsTable({ termId, search }: { termId: string; search: string }) {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[860px] text-sm">
           <thead>
-            <tr className="bg-[#f4efe6] text-left text-[11px] font-bold tracking-[0.1em] text-subtle uppercase">
+            <tr className="bg-[#eef2f9] text-left text-[11px] font-bold tracking-[0.1em] text-subtle uppercase">
               {["Student ↑", "Admission no.", "Class", "Average", "Form position", "Attendance", "vs last term", "Status", ""].map((h, i) => (
                 <th key={h || i} className={cn("px-4 py-3", i === 0 && "rounded-l-2xl", i === 8 && "rounded-r-2xl")}>
                   {h}

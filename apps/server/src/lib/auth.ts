@@ -5,7 +5,7 @@ import { prisma } from "../db";
 import { env } from "../env";
 import type { Role } from "../generated/prisma/enums";
 
-export const SESSION_COOKIE = "va_session";
+export const SESSION_COOKIE = "fca_session";
 const DAY = 60 * 60 * 24;
 
 export type SessionUser = {

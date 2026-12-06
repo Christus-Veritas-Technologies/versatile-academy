@@ -18,7 +18,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { ApiError, api, type SessionUser } from "@/lib/api";
-import { soon } from "@/lib/site";
+import { ADMISSION_RE, SITE, soon } from "@/lib/site";
 import { AuthShell } from "./auth-shell";
 import { PasswordInput } from "./password-input";
 
@@ -27,7 +27,7 @@ const schema = z.object({
     .string()
     .trim()
     .min(1, "Enter your admission number or email")
-    .refine((v) => /^VA\/\d{4}\/\d{4}$/i.test(v) || z.string().email().safeParse(v).success, "Use an admission number like VA/2024/0147 or an email address"),
+    .refine((v) => ADMISSION_RE.test(v) || z.string().email().safeParse(v).success, `Use an admission number like ${SITE.sampleAdmissionNo} or an email address`),
   password: z.string().min(1, "Enter your password"),
   remember: z.boolean(),
 });
@@ -95,7 +95,7 @@ export function LoginView() {
                 <FormItem>
                   <FormLabel>Admission number or email</FormLabel>
                   <FormControl>
-                    <Input placeholder="VA/2024/0147" autoComplete="username" autoCapitalize="none" {...field} />
+                    <Input placeholder={SITE.sampleAdmissionNo} autoComplete="username" autoCapitalize="none" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -182,7 +182,7 @@ export function LoginView() {
           <div className="font-display text-2xl font-bold tracking-tight">
             Track progress <span className="accent-serif text-sand">term by term.</span>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-[#c9cde0]">We&apos;ll send you an SMS and an email the moment new results are ready.</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#c5d0ea]">We&apos;ll send you an SMS and an email the moment new results are ready.</p>
         </motion.div>
       </div>
     </AuthShell>
@@ -204,7 +204,7 @@ function DemoHint({ onPick }: { onPick: (id: string, pw: string) => void }) {
             <div className="grid gap-2 pt-4">
               {[
                 { who: "Parent · Tendai Mlambo", id: "tendai.mlambo@example.com", pw: "Nyasha2026" },
-                { who: "Student · Nyasha Mlambo", id: "VA/2024/0147", pw: "Nyasha2026" },
+                { who: "Student · Nyasha Mlambo", id: SITE.sampleAdmissionNo, pw: "Nyasha2026" },
               ].map((d) => (
                 <button
                   key={d.id}

@@ -4,7 +4,7 @@ export function Announcement() {
   return (
     <div className="relative overflow-hidden bg-navy-deep text-[13px] text-[#e4e6f1] sm:text-sm">
       <div className="mx-auto flex min-h-11 max-w-[1440px] flex-wrap items-center justify-center gap-x-3.5 gap-y-1 px-4 py-2 text-center">
-        <span className="rounded-full bg-sand px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-navy-deep">2027</span>
+        <span className="rounded-full bg-sand px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-white">2027</span>
         <span>Form 1 and Lower Sixth applications for 2027 are open.</span>
         <Link
           href="/admissions"

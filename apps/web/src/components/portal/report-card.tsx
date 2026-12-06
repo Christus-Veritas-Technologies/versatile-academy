@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { ArrowLeft, Printer } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { EASE } from "@/components/motion";
 import { Button } from "@/components/ui/button";
@@ -10,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useResults, useSelection } from "@/hooks/use-portal";
 import { fmtDate, ordinalSuffix } from "@/lib/portal-types";
+import { LogoMark } from "@/components/site/logo";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { GradeChip } from "./grade-chip";
@@ -80,10 +80,10 @@ export function ReportCardView() {
         <div className="px-5 py-8 sm:px-12 sm:py-10">
           <header className="flex flex-col gap-6 border-b-2 border-navy pb-8 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4 sm:gap-5">
-              <Image src="/logo-256.png" alt="" width={84} height={84} className="size-16 rounded-full border border-line sm:size-[84px]" />
+              <LogoMark size={84} className="!size-16 sm:!size-[84px]" />
               <div>
-                <div className="font-display text-2xl font-bold tracking-tight sm:text-[32px]">Versatile Academy</div>
-                <div className="mt-1 text-[11px] font-bold tracking-[0.16em] text-clay uppercase">VA for Varsity</div>
+                <div className="font-display text-2xl font-bold tracking-tight sm:text-[32px]">{SITE.name}</div>
+                <div className="mt-1 text-[11px] font-bold tracking-[0.16em] text-clay uppercase">{SITE.motto}</div>
                 <div className="mt-2 text-xs text-muted-ink sm:text-sm">
                   {SITE.address} · {SITE.phone}
                 </div>
@@ -126,7 +126,7 @@ export function ReportCardView() {
               { l: "Total marks", v: String(s.totalMarks), u: `/ ${s.maxMarks}` },
               { l: "Subjects passed", v: String(s.passed), u: `of ${s.subjects}` },
             ].map((t) => (
-              <div key={t.l} className={cn("rounded-2xl p-4 sm:p-5", t.dark ? "bg-navy text-white" : "bg-[#f4efe6]")}>
+              <div key={t.l} className={cn("rounded-2xl p-4 sm:p-5", t.dark ? "bg-navy text-white" : "bg-[#eef2f9]")}>
                 <div className={cn("text-xs", t.dark ? "text-white/70" : "text-muted-ink")}>{t.l}</div>
                 <div className="mt-2 font-display text-[30px] font-bold leading-none tracking-tight">
                   {t.v}
@@ -149,7 +149,7 @@ export function ReportCardView() {
               </thead>
               <tbody>
                 {d.results.map((r, i) => (
-                  <tr key={r.subject} className={cn("border-t border-line", i % 2 === 1 && "bg-[#faf7f1]")}>
+                  <tr key={r.subject} className={cn("border-t border-line", i % 2 === 1 && "bg-[#f7f9fc]")}>
                     <td className="px-4 py-3 font-semibold">{r.subject}</td>
                     <td className="px-4 py-3 tabular-nums">{r.ca}</td>
                     <td className="px-4 py-3 tabular-nums">{r.exam}</td>

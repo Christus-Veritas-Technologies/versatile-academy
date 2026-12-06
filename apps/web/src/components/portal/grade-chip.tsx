@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const tones: Record<string, string> = {
   A: "bg-navy text-white",
-  B: "bg-sand text-navy",
+  B: "bg-sand text-white",
   C: "bg-sand-soft text-clay",
   D: "border border-line-strong bg-white text-navy",
   E: "border border-line-strong bg-white text-navy",
