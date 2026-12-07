@@ -116,10 +116,11 @@ export function ProfileView() {
 function Details({ profile, onSaved }: { profile: Profile["profile"]; onSaved: () => void }) {
   // Memoised so the form only resets when the saved profile changes, not on every render.
   const values = React.useMemo(() => ({ fullName: profile.fullName, phone: profile.phone ?? "" }), [profile.fullName, profile.phone]);
-  const form = useForm<z.infer<typeof detailsSchema>>({ resolver: zodResolver(detailsSchema), values, mode: "onTouched" });
+  const form = useForm<z.infer<typeof detailsSchema>>({ resolver: zodResolver(detailsSchema), values, resetOptions: { keepDirtyValues: true }, mode: "onTouched" });
   const m = useMutation({
     mutationFn: (v: z.infer<typeof detailsSchema>) => api<{ message: string }>("/portal/profile", { method: "PATCH", json: v }),
-    onSuccess: (r) => {
+    onSuccess: (r, saved) => {
+      form.reset(saved);
       toast.success(r.message);
       onSaved();
     },

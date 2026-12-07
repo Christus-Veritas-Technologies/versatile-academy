@@ -222,10 +222,13 @@ function EditStudent({ detail, onSaved }: { detail: Detail; onSaved: () => void 
     () => ({ firstName: st.firstName, lastName: st.lastName, className: st.className, classTeacher: st.classTeacher }),
     [st.firstName, st.lastName, st.className, st.classTeacher],
   );
-  const form = useForm<Values>({ resolver: zodResolver(schema), values, mode: "onTouched" });
+  // keepDirtyValues: a refetch after saving must not wipe what someone is typing.
+  const form = useForm<Values>({ resolver: zodResolver(schema), values, resetOptions: { keepDirtyValues: true }, mode: "onTouched" });
   const save = useMutation({
     mutationFn: (v: Values) => api<{ message: string }>(`/staff/students/${st.id}`, { method: "PATCH", json: v }),
-    onSuccess: (r) => {
+    onSuccess: (r, saved) => {
+      // The saved values become the new baseline straight away, before the refetch lands.
+      form.reset(saved, { keepValues: false });
       toast.success("Saved", { description: r.message });
       qc.invalidateQueries({ queryKey: ["staff-students"] });
       qc.invalidateQueries({ queryKey: ["staff-classes"] });
