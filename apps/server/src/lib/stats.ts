@@ -101,3 +101,28 @@ export function rank<T extends { avg: number }>(items: T[]) {
 
 export const pct = (part: number, whole: number) => (whole === 0 ? 0 : (part / whole) * 100);
 export const mean = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
+
+/** Average, class position and attendance for one student in every published term (oldest first). */
+export async function studentHistory(studentId: string, className: string) {
+  const terms = await prisma.term.findMany({ where: { publishedAt: { not: null } }, orderBy: [{ year: "asc" }, { number: "asc" }] });
+  const classmates = new Set((await prisma.student.findMany({ where: { className }, select: { id: true } })).map((s) => s.id));
+  const history = [];
+  for (const t of terms) {
+    const data = await termData(t.id);
+    const me = data.perStudent.get(studentId);
+    if (!me) continue;
+    const cls = [...data.perStudent.values()].filter((a) => classmates.has(a.studentId));
+    history.push({
+      termId: t.id,
+      label: `Term ${t.number}, ${t.year}`,
+      short: `T${t.number} ${t.year}`,
+      average: round1(me.avg),
+      classAverage: round1(mean(cls.map((a) => a.avg))),
+      position: rank(cls).get(me)!,
+      classSize: cls.length,
+      attendance: me.attendance === null ? null : Math.round(me.attendance),
+      subjects: me.subjects,
+    });
+  }
+  return history;
+}

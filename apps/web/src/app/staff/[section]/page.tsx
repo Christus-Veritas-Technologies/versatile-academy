@@ -4,13 +4,9 @@ import { Suspense } from "react";
 import { ComingSoon } from "@/components/coming-soon";
 
 const SECTIONS: Record<string, string> = {
-  students: "Students",
   classes: "Classes",
-  results: "Results & mark sheets",
   teachers: "Teachers",
   attendance: "Attendance",
-  "report-cards": "Report cards",
-  messages: "Messages",
 };
 
 export function generateStaticParams() {

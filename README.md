@@ -44,12 +44,26 @@ The seed also creates 602 students across Forms 1 to Upper Sixth with three term
 runs the demo part on an empty database, and never overwrites the root password unless
 `ROOT_RESET_PASSWORD=true`.
 
-## Demo scope
+## What's in the portal
 
-- Staff portal: only the **Overview** page is built, and it's read-only. Other sections show a
-  "Coming soon · This is a demo" page.
-- Parent portal: **Results** and **Report cards** (print / save as PDF) work. Fee receipts and Profile are "coming soon".
-- Mark-sheet progress on the dashboard is illustrative; everything else is computed from the database.
+**Staff (Director / admin):**
+- **Overview**: read-only school dashboard.
+- **Students**: search everyone, add a student (auto FCA admission number), open a profile to edit details,
+  see every term, guardians, and download the PDF report.
+- **Mark entry**: pick term, class and subject; edit CA (/30) and exam (/70) inline with validation; saving updates
+  every dashboard and parent view.
+- **Report cards**: per-student PDFs, or a whole class as one print-ready PDF.
+- **Messages**: inbox for the website contact form (read, replied, archived, with a live unread badge).
+- Classes, Teachers and Attendance show a "coming soon · this is a demo" page.
+
+**Parents and students:**
+- **Results** and **Report cards**: "Download report" builds the branded two-page PDF.
+- **Profile**: edit name and phone, change password, link another child by admission number and surname.
+- Fee receipts is "coming soon".
+
+The PDF (`apps/web/src/components/pdf/report-document.tsx`) is generated in the browser with
+`@react-pdf/renderer`, using the brand fonts in `apps/web/public/fonts` and `apps/web/public/logo-pdf.png`.
+Mark-sheet progress on the overview is illustrative; everything else is computed from the database.
 
 ## Brand
 

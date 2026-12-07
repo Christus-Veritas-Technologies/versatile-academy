@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, Download, TrendingDown, TrendingUp } from "lucide-react";
+import { AlertTriangle, TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { CountUp, EASE } from "@/components/motion";
+import { DownloadReportButton } from "@/components/pdf/download-report-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -111,11 +112,10 @@ export function ResultsView() {
                 ))}
               </SelectContent>
             </Select>
-            <Button asChild className="h-11">
-              <Link href={`/portal/report-cards?student=${d.student.id}&term=${d.term.id}`}>
-                <Download /> Download report card
-              </Link>
+            <Button asChild variant="outline" className="h-11">
+              <Link href={`/portal/report-cards?student=${d.student.id}&term=${d.term.id}`}>View report card</Link>
             </Button>
+            <DownloadReportButton studentId={d.student.id} termId={d.term.id} label="Download report" />
           </div>
         </div>
 

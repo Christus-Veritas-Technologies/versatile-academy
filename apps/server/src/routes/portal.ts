@@ -1,10 +1,11 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { BRAND } from "../brand";
+import { ADMISSION_RE, BRAND } from "../brand";
 import { prisma } from "../db";
-import { type AppEnv, requireAuth, STAFF_ROLES } from "../lib/auth";
+import { type AppEnv, hashPassword, requireAuth, STAFF_ROLES, verifyPassword } from "../lib/auth";
 import { formLabel, GRADE_KEY, gradeFor, PASS_MARK, round1 } from "../lib/grades";
-import { latestPublishedTerm, mean, previousTerm, rank, termData } from "../lib/stats";
+import { latestPublishedTerm, mean, previousTerm, rank, studentHistory, termData } from "../lib/stats";
+import { rateLimit } from "../lib/rate-limit";
 import { validate } from "../lib/validate";
 
 const termLabel = (t: { year: number; number: number }) => `Term ${t.number}, ${t.year}`;
@@ -158,5 +159,110 @@ export const portal = new Hono<AppEnv>()
         nextTerm: { label: "Term 1", startsOn: "2027-01-13", note: "Term 1 fees are due by opening day." },
         reportNo: `${BRAND.admissionPrefix}-${String(term.year).slice(2)}-T${term.number}-${student.admissionNo.split("/")[2]}`,
       });
+    },
+  )
+
+  .get("/history", validate("query", z.object({ studentId: z.string().min(1) })), async (c) => {
+    const { studentId } = c.req.valid("query");
+    const ids = await accessibleStudentIds(c.get("user"));
+    if (ids !== null && !ids.includes(studentId)) return c.json({ error: "You can only view your own children." }, 403);
+    const student = await prisma.student.findUnique({ where: { id: studentId }, select: { className: true } });
+    if (!student) return c.json({ error: "Student not found." }, 404);
+    return c.json({ history: await studentHistory(studentId, student.className) });
+  })
+
+  // ------------------------------------------------------------ profile
+  .get("/profile", async (c) => {
+    const me = await prisma.user.findUniqueOrThrow({
+      where: { id: c.get("user").id },
+      select: {
+        fullName: true, email: true, phone: true, role: true, title: true, createdAt: true, lastLoginAt: true,
+        children: { select: { id: true, firstName: true, lastName: true, admissionNo: true, form: true, className: true } },
+        student: { select: { id: true, firstName: true, lastName: true, admissionNo: true, form: true, className: true } },
+      },
+    });
+    const kids = me.role === "STUDENT" && me.student ? [me.student] : me.children;
+    return c.json({
+      profile: { fullName: me.fullName, email: me.email, phone: me.phone, role: me.role, title: me.title, memberSince: me.createdAt, lastLoginAt: me.lastLoginAt },
+      children: kids.map((k) => ({ ...k, formLabel: formLabel(k.form) })),
+    });
+  })
+
+  .patch(
+    "/profile",
+    validate(
+      "json",
+      z.object({
+        fullName: z
+          .string()
+          .trim()
+          .min(3, "Enter your full name")
+          .max(80, "That name is too long")
+          .regex(/^[\p{L}][\p{L}' .-]+$/u, "Use letters only")
+          .refine((v) => v.split(/\s+/).length >= 2, "Enter your first and last name"),
+        phone: z
+          .string()
+          .trim()
+          .transform((v) => v.replace(/[\s-]/g, ""))
+          .refine((v) => v === "" || /^(\+2637\d{8}|07\d{8}|\+26320\d{5,7})$/.test(v), "Use a Zimbabwean number, e.g. +263 77 123 4567")
+          .transform((v) => (v === "" ? null : v.startsWith("0") ? `+263${v.slice(1)}` : v)),
+      }),
+    ),
+    async (c) => {
+      const data = c.req.valid("json");
+      await prisma.user.update({ where: { id: c.get("user").id }, data });
+      return c.json({ ok: true, message: "Your details are saved." });
+    },
+  )
+
+  .post(
+    "/password",
+    rateLimit({ windowMs: 60_000, max: 6, key: "password" }),
+    validate(
+      "json",
+      z
+        .object({
+          currentPassword: z.string().min(1, "Enter your current password"),
+          newPassword: z.string().min(8, "Use at least 8 characters").max(72).regex(/\d/, "Include at least one number").regex(/[a-zA-Z]/, "Include at least one letter"),
+          confirmPassword: z.string(),
+        })
+        .refine((d) => d.newPassword === d.confirmPassword, { path: ["confirmPassword"], message: "Passwords don't match" })
+        .refine((d) => d.newPassword !== d.currentPassword, { path: ["newPassword"], message: "Choose a password you haven't used here" }),
+    ),
+    async (c) => {
+      const { currentPassword, newPassword } = c.req.valid("json");
+      const me = await prisma.user.findUniqueOrThrow({ where: { id: c.get("user").id } });
+      if (!(await verifyPassword(currentPassword, me.passwordHash))) {
+        return c.json({ error: "Please check the highlighted fields.", fields: { currentPassword: "That isn't your current password." } }, 422);
+      }
+      await prisma.user.update({ where: { id: me.id }, data: { passwordHash: await hashPassword(newPassword) } });
+      return c.json({ ok: true, message: "Password changed. Use the new one next time you log in." });
+    },
+  )
+
+  .post(
+    "/children",
+    rateLimit({ windowMs: 60_000, max: 8, key: "link-child" }),
+    validate(
+      "json",
+      z.object({
+        admissionNo: z.string().trim().toUpperCase().regex(ADMISSION_RE, `Use the format ${BRAND.sampleAdmissionNo}`),
+        lastName: z.string().trim().min(2, "Enter your child's surname").max(40),
+      }),
+    ),
+    async (c) => {
+      const user = c.get("user");
+      if (user.role !== "PARENT") return c.json({ error: "Only parent accounts can link children." }, 403);
+      const { admissionNo, lastName } = c.req.valid("json");
+      const student = await prisma.student.findUnique({ where: { admissionNo }, include: { guardians: { select: { id: true } } } });
+      // Same message for "not found" and "wrong surname" so admission numbers can't be probed.
+      if (!student || student.lastName.toLowerCase() !== lastName.toLowerCase()) {
+        return c.json({ error: "Please check the highlighted fields.", fields: { admissionNo: "We couldn't match that admission number and surname." } }, 422);
+      }
+      if (student.guardians.some((g) => g.id === user.id)) {
+        return c.json({ error: "Please check the highlighted fields.", fields: { admissionNo: `${student.firstName} is already linked to your account.` } }, 409);
+      }
+      await prisma.user.update({ where: { id: user.id }, data: { children: { connect: { id: student.id } } } });
+      return c.json({ ok: true, message: `${student.firstName} ${student.lastName} is now linked to your account.` }, 201);
     },
   );

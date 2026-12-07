@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { ComingSoon } from "@/components/coming-soon";
+import { ProfileView } from "@/components/portal/profile-view";
 
 export const metadata: Metadata = { title: "Your profile · Results portal" };
 
 export default function Page() {
-  return (
-    <Suspense>
-      <ComingSoon feature="Your profile" backHref="/portal/results" backLabel="Back to results" />
-    </Suspense>
-  );
+  return <ProfileView />;
 }
 
 // Rendered behind a client-side session check, so there is no static shell to validate.

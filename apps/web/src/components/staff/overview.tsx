@@ -3,6 +3,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Eye, Search, TrendingDown, TrendingUp } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 import { CountUp, EASE } from "@/components/motion";
@@ -440,8 +442,9 @@ function useDebounced<T>(v: T, ms = 300) {
   return d;
 }
 
-function StudentsTable({ termId, search }: { termId: string; search: string }) {
-  const [form, setForm] = React.useState("3");
+export function StudentsTable({ termId, search, defaultForm = "3", title = "All students" }: { termId: string; search: string; defaultForm?: string; title?: string }) {
+  const router = useRouter();
+  const [form, setForm] = React.useState(defaultForm);
   const q = useDebounced(search.trim());
   // Page resets to 1 whenever the filter changes, without an extra effect/render.
   const filterKey = `${form}|${q}`;
@@ -462,7 +465,7 @@ function StudentsTable({ termId, search }: { termId: string; search: string }) {
     <div className={cn(card, "mt-4 p-3 sm:p-5")}>
       <div className="flex flex-col gap-3 px-2 pt-2 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-baseline gap-x-3">
-          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-[28px]">All students</h2>
+          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-[28px]">{title}</h2>
           {data && (
             <span className="text-sm text-muted-ink">
               Showing {data.students.length} of {data.total}
@@ -514,7 +517,8 @@ function StudentsTable({ termId, search }: { termId: string; search: string }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: i * 0.03 }}
-                    className="border-b border-line transition-colors last:border-0 hover:bg-cream/70"
+                    className="cursor-pointer border-b border-line transition-colors last:border-0 hover:bg-cream/70"
+                    onClick={() => router.push(`/staff/students/${s.id}`)}
                   >
                     <td className="px-4 py-3.5">
                       <span className="flex items-center gap-3">
@@ -538,14 +542,14 @@ function StudentsTable({ termId, search }: { termId: string; search: string }) {
                       )}
                     </td>
                     <td className="px-4 py-3.5">
-                      <button
-                        type="button"
-                        onClick={() => readOnly(`${s.name}'s profile`)}
+                      <Link
+                        href={`/staff/students/${s.id}`}
+                        onClick={(e) => e.stopPropagation()}
                         className="grid size-8 place-items-center rounded-full text-subtle transition hover:bg-sand-soft hover:text-navy"
-                        aria-label={`View ${s.name}`}
+                        aria-label={`Open ${s.name}`}
                       >
                         <Eye className="size-4" />
-                      </button>
+                      </Link>
                     </td>
                   </motion.tr>
                 ))}

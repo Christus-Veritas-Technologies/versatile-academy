@@ -10,6 +10,7 @@ import { Logo } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import type { SessionUser } from "@/lib/api";
+import { useBadges } from "@/lib/staff-api";
 import { cn } from "@/lib/utils";
 import { initials } from "@/components/portal/user-menu";
 
@@ -17,15 +18,16 @@ export const STAFF_NAV = [
   { href: "/staff", label: "Overview", icon: LayoutGrid },
   { href: "/staff/students", label: "Students", icon: Users },
   { href: "/staff/classes", label: "Classes", icon: School },
-  { href: "/staff/results", label: "Results", icon: BarChart3, badge: 12 },
+  { href: "/staff/results", label: "Mark entry", icon: BarChart3 },
   { href: "/staff/teachers", label: "Teachers", icon: UserRound },
   { href: "/staff/attendance", label: "Attendance", icon: CalendarCheck },
   { href: "/staff/report-cards", label: "Report cards", icon: FileText },
-  { href: "/staff/messages", label: "Messages", icon: MessageSquare },
+  { href: "/staff/messages", label: "Messages", icon: MessageSquare, badgeKey: "newMessages" as const },
 ];
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const badges = useBadges();
   return (
     <nav className="flex flex-col gap-1">
       {STAFF_NAV.map((n) => {
@@ -36,7 +38,9 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             {active && <motion.span layoutId="staff-nav" className="absolute inset-0 rounded-2xl bg-sand" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
             <Icon className={cn("relative size-[18px] transition-colors", active ? "text-white" : "text-white/50")} />
             <span className={cn("relative transition-colors", active ? "font-bold text-white" : "text-white/80 hover:text-white")}>{n.label}</span>
-            {n.badge && <span className="relative ml-auto rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{n.badge}</span>}
+            {"badgeKey" in n && n.badgeKey && (badges.data?.[n.badgeKey] ?? 0) > 0 && (
+              <span className="relative ml-auto rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{badges.data![n.badgeKey]}</span>
+            )}
           </Link>
         );
       })}

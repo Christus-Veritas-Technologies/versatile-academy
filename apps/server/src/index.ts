@@ -8,6 +8,7 @@ import { BRAND } from "./brand";
 import { env } from "./env";
 import { auth } from "./routes/auth";
 import { contact } from "./routes/contact";
+import { manage } from "./routes/manage";
 import { portal } from "./routes/portal";
 import { staff } from "./routes/staff";
 
@@ -19,7 +20,7 @@ app.use(
   cors({
     origin: (origin) => (env.origins.includes(origin) ? origin : null),
     credentials: true,
-    allowMethods: ["GET", "POST", "OPTIONS"],
+    allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization"],
     maxAge: 600,
   }),
@@ -38,6 +39,7 @@ app.get("/health", async (c) => {
 app.route("/auth", auth);
 app.route("/portal", portal);
 app.route("/staff", staff);
+app.route("/staff", manage);
 app.route("/contact", contact);
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));

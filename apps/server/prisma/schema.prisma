@@ -112,8 +112,17 @@ model TermReport {
   @@unique([studentId, termId])
 }
 
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
 model ContactMessage {
-  id               String   @id @default(cuid())
+  id               String        @id @default(cuid())
+  status           MessageStatus @default(NEW)
+  handledAt        DateTime?
   firstName        String
   lastName         String
   email            String

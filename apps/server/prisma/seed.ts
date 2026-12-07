@@ -361,10 +361,35 @@ async function syncDemoAccounts() {
   }
 }
 
+/** A few realistic contact-form messages so the staff inbox isn't empty in the demo. */
+async function seedMessages() {
+  if (await prisma.contactMessage.findFirst({ where: { email: "rudo.chikowore@example.com" } })) return;
+  const day = 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  await prisma.contactMessage.createMany({
+    data: [
+      { firstName: "Rudo", lastName: "Chikowore", email: "rudo.chikowore@example.com", phone: "+263772118540", topic: "Admissions", wantsProspectus: true, status: "NEW", createdAt: new Date(now - 2 * 60 * 60 * 1000),
+        message: "Good morning. My son has just finished Grade 7 with 8 units. Is there still space for Form 1 in January, and when is the next entrance test?" },
+      { firstName: "Tafadzwa", lastName: "Mapuranga", email: "t.mapuranga@example.com", topic: "Results portal", status: "NEW", createdAt: new Date(now - 9 * 60 * 60 * 1000),
+        message: "I can't see my daughter's Term 3 results on the portal. Her admission number is FCA/2025/0031. Please assist." },
+      { firstName: "Memory", lastName: "Sithole", email: "memory.sithole@example.com", phone: "+263719443210", topic: "Fees & payments", status: "NEW", createdAt: new Date(now - 1 * day),
+        message: "Can Term 1 fees be paid in two instalments? I would also like to know the bank details for EcoCash and ZIPIT payments." },
+      { firstName: "Blessing", lastName: "Nyakudya", email: "bnyakudya@example.com", topic: "School tour", status: "READ", createdAt: new Date(now - 2 * day),
+        message: "We are relocating to Mutare from Harare and would like to visit the school with our twins before applying for Lower Sixth." },
+      { firstName: "Grace", lastName: "Mukwena", email: "grace.mukwena@example.com", topic: "Something else", status: "REPLIED", handledAt: new Date(now - 3 * day), createdAt: new Date(now - 4 * day),
+        message: "Thank you for the excellent prize-giving day. Do you have photos from the ceremony that parents can download?" },
+      { firstName: "Kudakwashe", lastName: "Gumbo", email: "kgumbo@example.com", topic: "Admissions", status: "ARCHIVED", handledAt: new Date(now - 6 * day), createdAt: new Date(now - 8 * day),
+        message: "Do you offer Cambridge A Level Computer Science alongside ZIMSEC?" },
+    ],
+  });
+  console.log("✓ Seeded demo inbox messages");
+}
+
 try {
   await seedRoot();
   await seedDemo();
   await syncDemoAccounts();
+  await seedMessages();
 } catch (e) {
   console.error(e);
   process.exitCode = 1;

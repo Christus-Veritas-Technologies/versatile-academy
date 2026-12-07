@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Printer } from "lucide-react";
 import Link from "next/link";
 import { EASE } from "@/components/motion";
+import { DownloadReportButton } from "@/components/pdf/download-report-button";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -61,9 +62,10 @@ export function ReportCardView() {
               ))}
             </SelectContent>
           </Select>
-          <Button className="h-11" onClick={() => window.print()}>
-            <Printer /> Download PDF
+          <Button variant="outline" className="h-11" onClick={() => window.print()}>
+            <Printer /> Print
           </Button>
+          <DownloadReportButton studentId={d.student.id} termId={d.term.id} />
         </div>
       </div>
 
